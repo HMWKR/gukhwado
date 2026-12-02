@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#123c41">
+  <meta name="description" content="국화항에서 만난 주민의 지도, 굴 따는 노래와 두 바닷길. 스크롤을 따라 국화도의 한 물때를 읽는 여행.">
+  <title>국화도, 물이 내어준 길 | 섬을 읽는 여행</title>
+  <link rel="icon" href="./mark.svg" type="image/svg+xml">
+  <link rel="preload" as="image" href="./media/film/wake.webp" fetchpriority="high">
+  <link rel="stylesheet" href="./island.css">
+  <link rel="stylesheet" href="./cinema.css">
+  <link rel="stylesheet" href="./film-direction.css">
+  <link rel="stylesheet" href="./atlas.css">
+  <link rel="stylesheet" href="./projection.css">
+  <link rel="stylesheet" href="./exploration.css">
+  <link rel="stylesheet" href="./harbor-explore.css">
+  <link rel="stylesheet" href="./tide-explore.css">
+  <link rel="stylesheet" href="./coast-explore.css">
+  <script type="module" src="./experience.js"></script>
+</head>
+<body>
+  <a href="#story" class="skip-link">이야기로 건너뛰기</a>
+  <header class="site-head">
+    <div class="head-inner">
+      <a href="#top" class="brand" aria-label="국화도 처음으로">%%MARK%%<span>국화도</span></a>
+      <nav class="main-nav" aria-label="주요 메뉴"><a href="#chapters">장면 목차</a><a href="#locations" id="home-places">장소로 찾기</a></nav>
+      <button class="mode-control" id="reading-mode" hidden aria-label="글로 보기" aria-pressed="false"><svg viewBox="0 0 24 20" class="mode-icon" aria-hidden="true" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" fill="none"><path class="book-icon" d="M12 5c-2.4-2-5.8-2.5-9-1.6v12c3.2-.9 6.6-.4 9 1.6 2.4-2 5.8-2.5 9-1.6v-12c-3.2-.9-6.6-.4-9 1.6v12"/><path class="cinema-icon" d="M3 3h18v14H3z M10 7l5 3-5 3z"/></svg><span class="mode-label">글로 보기</span></button>
+    </div>
+  </header>
+  <main id="top">
+    <div class="opening-reel">
+    <section class="hero" aria-labelledby="hero-title">
+      <img class="hero-poster" src="./media/film/wake.webp" width="1280" height="704" fetchpriority="high" alt="">
+      <video class="hero-video" playsinline muted preload="none" aria-hidden="true" data-src="./media/film/wake.mp4"></video>
+      <video class="hero-video hero-ambient" id="arrival-loop" playsinline muted loop preload="none" aria-hidden="true" data-src="./media/film/wake-loop.mp4"></video>
+      <div class="hero-shade"></div>
+      <div class="hero-content shell">
+        <div class="hero-copy">
+          <p class="opening-place">서해, 국화도</p>
+          <h1 id="hero-title"><span>물이</span> <span>내어준 길</span></h1>
+        </div>
+      </div>
+      <div class="hero-foot shell"><div class="hero-actions"><a class="hero-start" href="#story"><i aria-hidden="true"></i> 스크롤로 입항</a><a class="film-shortcut" href="#film-edition"><i aria-hidden="true">▷</i> 88초 영화 보기</a></div><div class="hero-legend">%%SOUND%%</div></div>
+    </section>
+    </div>
+
+    <section class="prologue shell" aria-labelledby="story-title">
+      <div><p class="eyebrow">국화도 여행기</p><h2 id="story-title">한 물때를 따라서</h2></div>
+      <div class="opening-text"><p>누군가에게는 섬을 건너는 시간, 누군가에게는 굴을 따러 가는 시간. 국화항에서 시작해 두 바닷길을 지나 다시 포구로 돌아옵니다.</p></div>
+    </section>
+    <div id="story"></div>
+    <div class="reader shell" id="reader">
+      <aside class="story-stage" aria-label="현재 이야기의 시각 자료">
+        <div class="media-frame" id="media-frame">
+          <img id="stage-image" src="./media/film/wake.webp" alt="">
+          <video id="stage-video" muted playsinline preload="none" aria-hidden="true"></video>
+          <div class="stage-plate chart-plate" data-plate="map">%%STAGE_MAP%%</div>
+          <div class="stage-plate" data-plate="rock">%%FOLD%%</div>
+          <div class="stage-plate paper-plate" data-plate="school"><div id="school-space"></div></div>
+          <div class="stage-plate comparison-plate" data-plate="compare">%%COMPARE%%</div>
+          <canvas id="island-gl" aria-hidden="true"></canvas>
+          <div id="cut-preview" hidden aria-hidden="true"></div>
+          <div class="live-map-labels" aria-hidden="true" hidden><span data-land="north">매박섬</span><span data-land="main">국화도</span><span data-land="south">도지섬</span></div>
+          <div class="map-reading" aria-hidden="true" hidden></div>
+          <div class="tide-gauge" aria-hidden="true" hidden><span>상대 수위</span><i><b></b></i></div>
+        </div>
+        <div class="cinema-shade" aria-hidden="true"></div>
+        <div class="screen-credit"><span id="frame-type">로컬 AI 창작 영상</span></div>
+        <nav class="chapter-rail" id="film-rail" aria-label="장 바로가기" inert>%%RAIL%%</nav>
+        <div class="school-clock" aria-hidden="true"><b id="school-time"></b><span id="school-date"></span></div>
+        %%ARCHIVE%%
+        <a class="stage-index" id="stage-index" href="#chapters" aria-label="현재 장과 전체 목차"><span id="screen-number">01</span><i aria-hidden="true"></i><span id="screen-region">국화항</span><span aria-hidden="true">⌄</span></a>
+        <div class="screen-story" aria-hidden="true"><h2 id="screen-title"></h2><p id="screen-copy"></p></div>
+        <button type="button" id="explore-trigger" hidden aria-haspopup="dialog" aria-controls="explore-dialog"></button>
+        <input id="compare-handle" type="range" min="20" max="80" value="50" step="1" aria-label="남쪽 영상이 차지하는 비율" hidden>
+        %%COAST_EXPLORE%%
+        <button class="film-tools-toggle" id="film-tools" type="button" aria-expanded="false" aria-controls="film-panel film-rail"><i aria-hidden="true"></i><span>감상 도구</span></button>
+        <div class="projection-controls" id="film-panel" inert>
+        <p class="frame-notes" id="frame-notes"></p>
+        <div class="frame-caption"><span id="frame-label">배 위에서 바라보는 물결</span><span><span class="scene-count" id="scene-count">1 / 24</span><b id="frame-clock">00:00 / 01:28</b></span></div>
+        <input class="scene-track" id="story-scrub" type="range" min="0" max="88" value="0" step="0.1" aria-label="이야기 시간 이동">
+        <div class="stage-controls"><button id="field-view" class="text-link" type="button" aria-pressed="false" hidden>원리도 보기</button><a href="#places" data-explore class="text-link" id="stage-place">이 장면의 장소</a><a class="text-link" id="scene-source" href="#credits">자료</a><a class="text-link" id="end-visit" href="#visit" hidden>물때·배편 확인</a>%%SOUND%%</div>
+        </div>
+      </aside>
+      <div class="chapters" id="chapter-text">%%CHAPTERS%%</div>
+    </div>
+    <div class="reader-options">
+      <div class="shell programme" id="contents">
+        <details class="chapter-contents" id="chapters" open>
+          <summary><h2>장면 목차 <small>8장 · 24장면</small></h2></summary>
+          <nav class="film-index" aria-label="여행기 목차">%%INDEX%%</nav>
+          <nav class="index-routes" aria-label="장소와 방문 정보"><a href="#locations">장소로 찾기 <span aria-hidden="true">→</span></a><a href="#visit">물때·배편 <span aria-hidden="true">→</span></a></nav>
+        </details>
+        <details class="film-edition" id="film-edition">
+          <summary><span class="film-run-time" aria-hidden="true">01:28</span><span>88초 영화 보기</span><i aria-hidden="true"></i></summary>
+          <video id="full-film" controls playsinline preload="none" poster="%%FILM_POSTER%%" aria-label="국화도, 물이 내어준 길. 한글 장면 설명과 창작 음악, 파도음이 있는 88초 영화"><source src="./media/film/gukhwado-88s.mp4" type="video/mp4"></video>
+          <a href="./media/film/gukhwado-88s.mp4" class="text-link" download>편집본 저장</a>
+        </details>
+      </div>
+    </div>
+
+    <section class="atlas" id="places" aria-labelledby="places-title"><div class="shell" id="locations">
+      <header class="archive-heading"><h2 id="places-title">장소 탐색</h2><p>포구와 마을에서 두 바닷길까지, 영화 속 열한 곳의 기록을 펼쳐보세요.</p></header>
+      <div class="atlas-grid">
+        <figure class="atlas-map">%%ATLAS_MAP%%<figcaption>국화도 일대 해안선 · 설명용 개요도<br><a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors · ODbL</a></figcaption></figure>
+        <div class="place-list">%%PLACES%%</div>
+      </div>
+      <details class="island-name"><summary>‘국화도’라는 이름에는 어떤 이야기가 남았을까?</summary><div><p>2006년 민속 조사에는 섬에 국화가 많았다는 이야기와 돌에서 국화 무늬를 보았다는 이야기가 함께 실렸습니다. 꽃이 늦게 피어 ‘만화리’라 불렀다는 기억도 전합니다. 화성시 여행 해설은 물가의 조가비 모양에서 국화꽃을 떠올립니다.</p><p>바다를 사이에 두고 관할을 정하던 옛날, 매향리 쪽에서 띄운 표주박이 국화리에 닿았다는 전승도 있습니다. <a href="https://memory.library.kr/files/original/889d835843b1d70ac4f371304cd4aab9.pdf#page=28" target="_blank" rel="noopener">화성문화원 민속 조사</a> · <a href="https://tour.hscity.go.kr/citytour/course/course5.jsp" target="_blank" rel="noopener">화성시 여행 해설</a></p></div></details>
+    </div></section>
+
+    <section class="visit" id="visit" aria-labelledby="visit-title"><div class="shell visit-layout">
+      <div class="visit-heading"><h2 id="visit-title">방문 준비</h2><p>가는 날의 물때와 돌아올 배를 함께 확인하세요.</p></div>
+      <div class="visit-links">
+        <a href="https://www.khoa.go.kr/swtc/mobile.do" target="_blank" rel="noopener"><div><span>국립해양조사원</span><h3>날짜별 물때</h3><p>국화도와 방문 날짜를 선택해 조석예보를 봅니다. 바닷길 통행은 현장 안내를 확인하세요.</p></div></a>
+        <a href="https://www.hscity.go.kr/www/partInfo/trnsportEnvrn/islandTrnsportInfo/piltgTrnsportSchdul.jsp" target="_blank" rel="noopener"><div><span>화성특례시</span><h3>왕복 배편</h3><p>궁평항·장고항 노선의 출발편과 귀항편을 살펴보고, 당일 운항은 선사에 확인하세요.</p></div></a>
+      </div>
+      <a class="text-link" href="https://tour.hscity.go.kr/NEW/1tour/nature7.jsp" target="_blank" rel="noopener">승하선과 둘레길 접근 안내</a>
+    </div></section>
+  </main>
+  <footer class="colophon"><div class="shell">
+    <a class="brand" href="#top">%%MARK%%<span>섬을 읽는 여행</span></a>
+    <details id="credits"><summary>자료 출처와 제작 표기</summary><div class="credits-notes">
+      <p>배가 남기는 포말, 항해, 포구의 밧줄, 깃대의 천, 얕은 물가, 굴 껍데기와 솔가지는 이 PC에서 LTX-2.5로 제작했습니다. 남쪽 풀등의 돌과 조가비, 북쪽 조개껍질 해변과 접힌 바위 표면도 지역 해설을 바탕으로 로컬에서 재구성했습니다. 옛 분교의 교실과 마룻바닥을 건너는 관객의 그림자는 폐교 연혁과 2011년 공연 기록에 따른 상징 장면입니다. 물잔 삽화는 프로젝트 계획서에서 가져왔습니다. 수위와 지층 도해는 관찰 원리를 보여줍니다. 파도음과 입항·분교·귀항의 짧은 선율은 이 작품을 위해 만들었습니다.</p>
+      <p>해안선은 계획서 10쪽의 © OpenStreetMap contributors 자료에서 추출했습니다. 바닷길의 폭·높이와 역사 장소의 권역은 설명용입니다. 날짜별 조위와 현장 통행은 공식 안내에서 확인하세요. 자료 대조일 2026년 12월 2일.</p>
+      <div class="source-groups">%%CREDITS%%<section class="source-group"><h3>영상·사진과 제작 자료</h3><ul><li>국화도 항구 · 김현성 기자 촬영 · <a href="https://gnews.gg.go.kr/news/news_detail.do?number=201608040655179171C083&amp;s_code=C083" target="_blank" rel="noopener">경기도뉴스포털, 2016. 8. 4.</a> · <a href="https://www.kogl.or.kr/info/licenseType1.do" target="_blank" rel="noopener">공공누리 제1유형</a></li><li><a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap · ODbL 1.0</a> · <a href="./media/coastline.json" target="_blank" rel="noopener">사용한 해안선 데이터</a></li><li><a href="./vendor/fonts/OFL.txt">Noto 한글 서체 · SIL Open Font License</a> · <a href="./vendor/three/LICENSE.txt">Three.js · MIT License</a></li></ul></section></div>
+    </div></details>
+    <a class="to-top" href="#top">처음으로</a>
+  </div></footer>
+  <dialog id="explore-dialog" aria-labelledby="explore-heading">
+    <header class="explore-header"><div><p id="explore-clock"></p><h2 id="explore-heading" tabindex="-1"></h2></div><button type="button" id="close-explore">본편으로 <span aria-hidden="true">↩</span></button></header>
+    <div data-investigation="harbor" hidden>%%HARBOR_EXPLORE%%</div>
+    <div data-investigation="tide" hidden>%%TIDE_EXPLORE%%</div>
+  </dialog>
+  <dialog id="place-dialog" aria-labelledby="dialog-title">
+    <div class="dialog-top"><span class="eyebrow">장소 탐색</span><button type="button" id="close-dialog" aria-label="창 닫기">닫기</button></div>
+    <div class="dialog-main"><p id="dialog-position" hidden></p><h2 id="dialog-title" tabindex="-1">국화도에서 다시 읽기</h2><div id="dialog-content"></div></div>
+  </dialog>
+</body>
+</html>

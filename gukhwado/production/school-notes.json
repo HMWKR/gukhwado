@@ -1,0 +1,123 @@
+{
+  "title": "옛 국화분교의 빈 교실과 공연의 그림자",
+  "created": "2026-12-03",
+  "scope": "1995년 폐교와 2011년 공연 기록을 바탕으로 새로 구성한 상징 장면이다. 화면의 창틀, 책상, 마루, 실루엣은 자체 생성·합성이며 실제 건물 외관·내부, 안무 또는 참석자 모습을 확정하는 자료로 사용하지 않는다.",
+  "historicalSource": {
+    "title": "경기도문화의전당 2011년 10월호 공연 현장 기사, PDF 21쪽",
+    "url": "https://www.ggac.or.kr/com/ebook/pdf/2011/ebook_201110r.pdf#page=21",
+    "facts": [
+      "국화분교는 1995년에 문을 닫았다.",
+      "2011년 9월 1일 오후 6시 40분, 옛 분교 2층에서 공연이 시작됐다."
+    ]
+  },
+  "timeline": [
+    {
+      "seconds": [
+        0,
+        3
+      ],
+      "treatment": "1995년. 비어 있는 책상, 푸른 창빛과 마룻결."
+    },
+    {
+      "seconds": [
+        3,
+        7
+      ],
+      "treatment": "2011년. 햇빛 안으로 관객의 그림자가 차례로 들어오고 어깨와 팔에 손장단의 리듬이 이어진다."
+    }
+  ],
+  "runtime": {
+    "module": "public/school-memory.js",
+    "entry": "mountSchool(element) returns update(progress). The frame renderer is also used to export the 7-second film.",
+    "layers": [
+      "창유리와 마룻결에 정렬한 교실 영상",
+      "수광량 마스크와 곱셈 합성한 관객 그림자",
+      "원본 나무 창틀 RGBA"
+    ],
+    "reducedMotion": "진행도에 따라 조용한 첫 공간과 사람들이 모인 정지 장면을 전환한다."
+  },
+  "localGeneration": {
+    "engine": "ComfyUI 0.43.0, RTX 5060 Ti 16GB, Python 3.13.15, PyTorch 2.15.0+cu132",
+    "externalImageInputs": 0,
+    "stills": {
+      "model": "Z-Image-Turbo",
+      "source": "https://huggingface.co/Comfy-Org/z_image_turbo",
+      "weights": [
+        "z_image_turbo_bf16.safetensors",
+        "qwen_3_4b.safetensors",
+        "ae.safetensors"
+      ],
+      "size": [
+        1280,
+        704
+      ],
+      "steps": 8,
+      "cfg": 1,
+      "shift": 3,
+      "sampler": "res_multistep",
+      "scheduler": "simple",
+      "room": {
+        "seed": 488201,
+        "prompt": "A beautifully lit quiet empty Korean classroom suggested by a simple wooden window and well-used wooden floor. Film still, horizontal framing, wide low camera set back just a few feet above the boards. On the upper left, tall unadorned narrow wooden framed sash windows with thin wooden mullions, clear old glass, a washed-out soft suggestion of a pale coastal sky outside. One empty worn wooden school desk with a chair sits small and distant near the back wall on the right. Most of the image, especially its wide lower two-thirds, is a spacious unobstructed honey brown wood plank floor, each board and seam clearly textured in strong perspective. Soft raking late afternoon sunlight enters from the left and stretches a luminous trapezoid diagonally across empty floor in the lower center and right. Few dark muted green-grey walls, quiet realistic interior. Warm light crossing cool shadows, delicate grain, measured poetic Korean cinema composition, restrained daylight, a little dust in a near-invisible sunbeam. This is an anonymous symbolic interior, no people, no insignia, no readable text, no writing on walls, no decorations, no dancing, no school crest or logo, no exterior view.",
+        "publishedPreview": "public/media/school/room.webp"
+      },
+      "audienceMatte": {
+        "seed": 771611,
+        "prompt": "A production matte sheet on a seamless completely pure white field. Three distinct full-length featureless solid black silhouettes of adult audience members, spaced far apart across a wide horizontal frame with generous white gaps between their outlines. All three fully visible from head to shoes, standing at a shared floor line with empty margins on all sides. LEFT: adult in simple straight trousers, leaning slightly toward the right, elbows bent, hands together near chest in applause, profile. MIDDLE: a shorter adult with softly rounded shoulder line, standing in three-quarter view, two distinct hands lifted slightly in a clapping gesture. RIGHT: taller adult in relaxed stance and ordinary clothes, side profile facing left, hands apart in front of chest ready to clap. Convincing adult proportions from photographic silhouettes of spectators at a small performance. Clean continuous outer contours, fine outlines of sleeves and fingers. Solid black flattened silhouettes, zero grey shading, no facial features, white background without shadows. No text, no captions, no lines, no border or symbols. Separate figure design, not dancing choreography.",
+        "publishedMatte": "public/media/school/audience-shadows.webp"
+      }
+    },
+    "roomVideo": {
+      "model": "LTX-2.5 22B Distilled",
+      "source": "https://huggingface.co/Lightricks/LTX-2.5",
+      "license": "https://github.com/Lightricks/LTX-2/blob/main/LICENSE-2_x",
+      "mode": "Image to video from the original room keyframe",
+      "seed": 314815,
+      "prompt": "The supplied first frame sets a quiet unoccupied room. Hold this single locked-off camera position, the wooden window frames, the empty school desk and every floorboard remain exactly in place. Late afternoon sunlight through glass makes a gentle moving reflection over the worn polished timber. Outside the window a very faint change in sea haze slightly alters the brightness. A few tiny dust motes drift in the oblique beam, far too small to distract. Softly, slowly, the wash of light on the floor grows a little warmer, no sharp change. Keep the calm spacious floor, the same furniture, colors, geometry and perspective of the starting image throughout. No one enters or appears. Naturalistic observational film, no jump, no panning, no zooming or cuts.",
+      "negativePrompt": "people, facial features, figures, human bodies, hand, new furniture, stage, signage, letters, poster, camera motion, flicker, hard vignetting, dancing beams, surreal effects, changing room shape, curved boards, distortion, video transition, watermark rendered as text",
+      "weights": [
+        "ltx-2.5-22b-distilled-transformer-comfy-int8-convrot.safetensors",
+        "gemma4-12b-with-proj-ltx-2.5-comfy-int8-convrot.safetensors",
+        "ltx-2.5-video-vae-bf16.safetensors",
+        "ltx-2.5-audio-vae-bf16.safetensors",
+        "ltx-2.5-latent-spatial-upscaler-x2-bf16-1.0.safetensors"
+      ],
+      "template": "C:/AI/workflows/ltx25_i2v_int8.json",
+      "settings": {
+        "width": 1280,
+        "height": 704,
+        "fps": 24,
+        "frames": 97,
+        "baseSteps": 8,
+        "upscaleSteps": 3,
+        "sampler": "euler_ancestral",
+        "imageStrength": [
+          0.95,
+          1
+        ],
+        "audioOutput": false
+      }
+    }
+  },
+  "compositing": [
+    "원본 첫 프레임에서 목재 멀리언을 알파 분리하고 뒤쪽 유리를 인접한 유리색으로 복원했다. 투명 창틀과 유리는 서로 독립적으로 놓인다.",
+    "마루와 창살이 만든 햇빛 영역의 밝기·폴리곤으로 반투명 수광량 마스크를 만들었다.",
+    "I2V의 시점 변화를 피처 추적과 호모그래피로 기준 프레임에 맞췄다. 저주파 광량 변화만 원본 표면에 합쳐 나뭇결과 창틀 위치를 유지했다.",
+    "자체 생성 관객 매트 세 개를 분리해 서로 다른 입장, 원근 투영, 흔들림 및 팔 높이 변화로 마루 위에 그림자만 투영했다. 창빛의 수광량 마스크와 부드러운 경계로 합성했다."
+  ],
+  "exports": {
+    "sourceVideo": "public/media/school/room.mp4",
+    "poster": "public/media/school/school-memory.webp",
+    "shortFilm": "public/media/school/school-memory.mp4",
+    "film": {
+      "width": 1280,
+      "height": 720,
+      "fps": 24,
+      "frames": 168,
+      "durationSeconds": 7,
+      "audio": false,
+      "container": "MP4 / H.264 yuv420p, faststart, fixed 12-frame GOP"
+    },
+    "method": "Chrome Canvas2D에서 웹과 동일한 레이어 함수로 168장을 렌더한 뒤 H.264로 인코딩했다. 본편의 날짜·출처·자막은 본편 편집 단계에서 덧붙인다."
+  }
+}

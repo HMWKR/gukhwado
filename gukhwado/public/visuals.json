@@ -1,0 +1,101 @@
+{
+  "wake": {
+    "poster": "./media/film/wake.webp",
+    "video": "./media/film/wake.mp4",
+    "kind": "로컬 AI 창작 영상",
+    "label": "배가 지나간 자리에 남은 흰 포말"
+  },
+  "approach": {
+    "poster": "./media/film/approach.webp",
+    "video": "./media/film/approach.mp4",
+    "kind": "로컬 AI 창작 영상",
+    "label": "배 위에서 바라보는 물결"
+  },
+  "harbor": {
+    "poster": "./media/film/quay.webp",
+    "video": "./media/film/quay.mp4",
+    "kind": "로컬 AI 창작 영상",
+    "label": "포구의 계선주에 감긴 젖은 밧줄"
+  },
+  "outline": {
+    "map": true,
+    "poster": "./media/film/tide.webp",
+    "video": "./media/film/tide.mp4",
+    "kind": "로컬 AI 영상 · OSM 해안선 원리도",
+    "label": "물 위에 펼친 세 섬의 해안선"
+  },
+  "village": {
+    "poster": "./media/film/pennant.webp",
+    "video": "./media/film/pennant.mp4",
+    "kind": "로컬 AI 창작 영상 · 구전의 상징",
+    "label": "뱃기 이야기를 떠올리는 천과 바람"
+  },
+  "school": {
+    "record": true,
+    "poster": "./media/school/school-memory.webp",
+    "kind": "공연 기록에 따른 상징 연출",
+    "label": "옛 국화분교의 두 날짜"
+  },
+  "oysters": {
+    "poster": "./media/film/oysters.webp",
+    "video": "./media/film/oysters.mp4",
+    "kind": "로컬 AI 창작 영상",
+    "label": "물이 빠지며 드러나는 굴 껍데기"
+  },
+  "tide": {
+    "poster": "./media/film/tide.webp",
+    "video": "./media/film/tide.mp4",
+    "kind": "로컬 AI 창작 영상",
+    "label": "얕은 물가의 잔물결"
+  },
+  "shoal": {
+    "map": true,
+    "poster": "./media/film/tide.webp",
+    "video": "./media/film/tide.mp4",
+    "kind": "로컬 AI 영상 · OSM 해안선 원리도",
+    "label": "남쪽 도지섬으로 이어지는 풀등"
+  },
+  "pebbles": {
+    "poster": "./media/studies/south-shore.webp",
+    "video": "./media/studies/south-shore.mp4",
+    "kind": "로컬 AI 창작 영상",
+    "label": "젖은 조약돌 사이, 남쪽 풀등의 조가비"
+  },
+  "rock": {
+    "fold": true,
+    "poster": "./media/studies/fold-shore.webp",
+    "video": "./media/studies/fold-shore.mp4",
+    "kind": "로컬 AI 창작 영상 · 지층 재구성",
+    "label": "옆으로 접힌 지층 한 겹"
+  },
+  "north": {
+    "map": true,
+    "poster": "./media/film/approach.webp",
+    "video": "./media/film/approach.mp4",
+    "kind": "로컬 AI 영상 · OSM 해안선 원리도",
+    "label": "북쪽 매박섬으로 이어지는 바닷길"
+  },
+  "beach": {
+    "poster": "./media/studies/north-shore.webp",
+    "video": "./media/studies/north-shore.mp4",
+    "kind": "로컬 AI 창작 영상",
+    "label": "북쪽 GH8 · 물이 스치는 조개껍질 해변"
+  },
+  "compare": {
+    "comparison": true,
+    "poster": "./media/studies/south-shore.webp",
+    "kind": "로컬 AI 창작 영상 · 두 해안 비교",
+    "label": "남쪽 풀등과 북쪽 해빈의 차이"
+  },
+  "pine": {
+    "poster": "./media/film/pine.webp",
+    "video": "./media/film/pine.mp4",
+    "kind": "로컬 AI 창작 영상 · 구전 재구성",
+    "label": "물에 떠 있는 마른 솔가지"
+  },
+  "water": {
+    "poster": "./media/studies/water.webp",
+    "kind": "기획서 수록 재구성 삽화",
+    "label": "마을의 생활용수를 생각하는 창가"
+  }
+}

@@ -1,0 +1,564 @@
+/* The film uses the same native scroll and the same 24 beats as the text edition. */
+.cinema .story-stage {
+  --film-gutter: max(var(--edge), env(safe-area-inset-left));
+  --film-right: max(var(--edge), env(safe-area-inset-right));
+  --trim: max(1.25rem, 3svh, env(safe-area-inset-top));
+  --foot: max(.75rem, env(safe-area-inset-bottom));
+  --ink: 8 22 24;
+  --low-left: radial-gradient(ellipse 79% 78% at 0% 100%, rgb(var(--ink) / .92) 0%, rgb(var(--ink) / .73) 32%, rgb(var(--ink) / .22) 70%, transparent 100%);
+  --low-right: radial-gradient(ellipse 78% 82% at 100% 100%, rgb(var(--ink) / .94) 0%, rgb(var(--ink) / .75) 34%, rgb(var(--ink) / .23) 72%, transparent 100%);
+  --high-left: radial-gradient(ellipse 79% 83% at 0% 2%, rgb(var(--ink) / .92), rgb(var(--ink) / .73) 31%, rgb(var(--ink) / .22) 72%, transparent);
+  --high-right: radial-gradient(ellipse 78% 83% at 100% 3%, rgb(var(--ink) / .94), rgb(var(--ink) / .75) 32%, rgb(var(--ink) / .25) 71%, transparent);
+  --low-wide: linear-gradient(0deg, rgb(var(--ink) / .95), rgb(var(--ink) / .77) 19%, rgb(var(--ink) / .35) 38%, transparent 58%);
+  --high-wide: linear-gradient(180deg, rgb(var(--ink) / .84), rgb(var(--ink) / .69) 22%, rgb(var(--ink) / .22) 41%, transparent 57%);
+  --map-side: linear-gradient(90deg, rgb(7 24 26 / .83), rgb(7 24 26 / .62) 26%, rgb(7 24 26 / .12) 47%, transparent 63%);
+  --stage-wash: var(--low-left);
+  --credit-wash: rgb(13 30 32 / .68);
+  --paper-tone: #fff8e8;
+  --detail-tone: #f5d49f;
+  --story-left: var(--film-gutter);
+  --story-right: auto;
+  --story-top: auto;
+  --story-drop: 11svh;
+  --story-bottom: max(4.9rem, var(--story-drop), var(--open-floor, 0rem));
+  --story-width: min(43vw, 46rem);
+  --title-size: clamp(2.8rem, 4.55vw, 5.2rem);
+  --copy-width: 31em;
+  --align: left;
+  --justify: flex-start;
+  --copy-margin: 0;
+}
+
+.cinema .story-stage[data-beat] .cinema-shade { background: var(--stage-wash); }
+.cinema .story-stage[data-beat] .screen-story {
+  inset: var(--story-top) var(--story-right) var(--story-bottom) var(--story-left);
+  width: var(--story-width);
+  max-width: calc(100% - var(--film-gutter) - var(--film-right));
+  text-align: var(--align);
+  transform: translateY(var(--words-rise, 0px));
+}
+.cinema .story-stage[data-beat] .screen-story h2 {
+  color: var(--paper-tone);
+  margin: .18em 0 .3em;
+  font: var(--title-weight, 490) var(--title-size) / var(--title-leading, 1.21) var(--serif);
+  letter-spacing: var(--title-track, -.069em);
+  text-wrap: balance;
+  text-shadow: 0 2px 14px rgb(3 14 16 / .35);
+}
+.cinema .story-stage[data-beat] .screen-story p {
+  max-width: var(--copy-width);
+  margin-inline: var(--copy-margin);
+  color: #faf8f0;
+  opacity: clamp(.65, var(--body-alpha, 1), 1);
+  font: 440 clamp(1rem, 1.16vw, 1.22rem) / 1.68 var(--sans);
+  letter-spacing: -.025em;
+  text-wrap: pretty;
+  text-shadow: 0 1px 4px #152323, 0 1px 12px rgb(5 19 21 / .55);
+}
+.cinema .story-stage .screen-chapter {
+  justify-content: var(--justify);
+  gap: .6rem;
+  color: var(--detail-tone);
+  font: 560 .84rem / 1.45 var(--sans);
+  letter-spacing: .065em;
+  text-shadow: 0 1px 6px #142727;
+}
+.cinema .story-stage .screen-chapter::before { content: none; }
+.cinema .story-stage .screen-chapter span:first-child {
+  display: inline-flex;
+  align-items: center;
+  gap: .56rem;
+  font: 400 .82rem / 1 var(--mono);
+  letter-spacing: .05em;
+}
+.cinema .story-stage .screen-chapter span:first-child::after {
+  content: "";
+  width: 1.55rem;
+  height: 1px;
+  background: currentColor;
+  opacity: .84;
+}
+
+/* A crossing, a mooring, and the first time the island is seen from above. */
+.cinema .story-stage[data-beat="1"] {
+  --story-width: min(61vw, 62rem);
+  --title-size: clamp(3.15rem, 5.35vw, 6.7rem);
+  --copy-width: 30em;
+  --story-drop: 8.5svh;
+}
+.cinema .story-stage:is([data-beat="2"], [data-beat="8"], [data-beat="11"], [data-beat="12"], [data-beat="17"]) {
+  --story-left: auto;
+  --story-right: var(--film-right);
+  --story-width: min(34vw, 36rem);
+  --stage-wash: var(--low-right);
+}
+.cinema .story-stage[data-beat="2"] {
+  --story-drop: 15svh;
+  --title-size: clamp(2.4rem, 3.75vw, 4.7rem);
+}
+.cinema .story-stage:is([data-beat="3"], [data-beat="9"], [data-beat="10"], [data-beat="15"], [data-beat="16"], [data-beat="19"]) {
+  --stage-wash: var(--map-side);
+  --story-width: min(32vw, 35rem);
+  --title-size: clamp(2.55rem, 4.05vw, 5rem);
+  --copy-width: 25em;
+}
+.cinema .story-stage[data-beat="3"] { --story-drop: 23svh; }
+
+/* The mast stays above the caption. Two dates occupy the blank classroom wall. */
+.cinema .story-stage[data-beat="4"] {
+  --story-width: min(44vw, 43rem);
+  --story-drop: 10svh;
+  --title-size: clamp(2.9rem, 4.9vw, 5.8rem);
+  --ink: 21 24 24;
+}
+.cinema .story-stage:is([data-beat="5"], [data-beat="6"]) {
+  --ink: 20 20 16;
+  --paper-tone: #fff3d7;
+  --detail-tone: #efca92;
+  --story-drop: 7.7svh;
+  --story-width: min(33vw, 34rem);
+  --title-size: clamp(2.25rem, 3.7vw, 4.6rem);
+  --stage-wash: radial-gradient(ellipse 59% 67% at 0% 100%, rgb(19 22 17 / .91), rgb(19 22 17 / .80) 37%, rgb(19 22 17 / .35) 70%, transparent);
+}
+.cinema .story-stage[data-beat="6"] { --story-width: min(36vw, 39rem); }
+.cinema .story-stage .school-clock {
+  display: none;
+  position: absolute;
+  z-index: 4;
+  top: max(13svh, var(--clock-clearance, 0rem));
+  right: max(var(--film-right), 10vw);
+  color: #ffedcb;
+  text-align: right;
+  text-shadow: 0 2px 12px #171b16;
+  pointer-events: none;
+}
+.cinema .story-stage:is([data-beat="5"], [data-beat="6"]) .school-clock { display: grid; gap: .46rem; }
+.cinema .school-clock b {
+  font: 420 clamp(4.75rem, min(8.7vw, 13svh), 10rem) / .98 var(--serif);
+  font-variant-numeric: lining-nums tabular-nums;
+  letter-spacing: -.062em;
+}
+.cinema .school-clock span {
+  font: 510 clamp(.8rem, 1.05vw, 1rem) / 1.5 var(--sans);
+  letter-spacing: .035em;
+}
+
+/* Water recedes, the line of the work song opens up, the islands reappear. */
+.cinema .story-stage[data-beat="7"] {
+  --story-left: max(var(--film-gutter), 10vw);
+  --story-width: min(44vw, 47rem);
+  --story-drop: 10svh;
+}
+.cinema .story-stage[data-beat="8"] {
+  --story-top: max(19svh, var(--open-ceiling, 0rem));
+  --story-bottom: auto;
+  --stage-wash: var(--high-right);
+  --title-size: clamp(3.45rem, 5.5vw, 7rem);
+  --title-track: -.026em;
+  --title-weight: 440;
+  --align: right;
+  --justify: flex-end;
+  --copy-margin: auto 0;
+  --copy-width: 23em;
+}
+.cinema .story-stage[data-beat="9"] { --story-drop: 15svh; }
+
+/* The southern bar starts at a distance; its surface takes over the frame. */
+.cinema .story-stage[data-beat="10"] { --story-drop: 28svh; --title-size: clamp(2.8rem, 4.65vw, 5.5rem); }
+.cinema .story-stage[data-beat="11"] { --story-drop: 12svh; --title-size: clamp(2.3rem, 3.7vw, 4.6rem); }
+.cinema .story-stage[data-beat="12"] {
+  --story-width: min(31vw, 33rem);
+  --story-drop: 8svh;
+  --title-size: clamp(2.15rem, 3.35vw, 4.1rem);
+  --title-track: -.045em;
+}
+
+/* The traced edge turns at the right-hand end of the rock. */
+.cinema .story-stage:is([data-beat="13"], [data-beat="14"]) {
+  --ink: 22 24 18;
+  --detail-tone: #f4cc86;
+  --story-width: min(41vw, 43rem);
+  --story-drop: 8svh;
+  --stage-wash: var(--low-left);
+}
+.cinema .story-stage[data-beat="14"] { --story-left: max(var(--film-gutter), 10vw); --title-size: clamp(2.55rem, 4.05vw, 4.95rem); }
+.cinema .story-stage[data-beat="15"] { --story-drop: 18svh; --title-size: clamp(2.2rem, 3.5vw, 4.35rem); }
+
+/* Northbound: island, shell beach, then both shore materials in a single frame. */
+.cinema .story-stage[data-beat="16"] { --story-drop: 28svh; --title-size: clamp(2.8rem, 4.65vw, 5.5rem); }
+.cinema .story-stage[data-beat="17"] { --story-drop: 10svh; --title-size: clamp(2.6rem, 4.2vw, 5rem); }
+.cinema .story-stage:is([data-beat="18"], [data-beat="21"], [data-beat="24"]) {
+  --story-width: min(80vw, 81rem);
+  --story-left: 10%;
+  --story-right: 10%;
+  --align: center;
+  --justify: center;
+  --copy-margin: auto;
+  --stage-wash: var(--low-wide);
+}
+.cinema .story-stage[data-beat="18"] { --story-drop: 7svh; --title-size: clamp(2.5rem, 4.25vw, 5.1rem); --copy-width: 37em; }
+
+/* The pine branch travels through the middle of the water, below the words. */
+.cinema .story-stage[data-beat="19"] { --story-drop: 14svh; }
+.cinema .story-stage[data-beat="20"] {
+  --story-left: max(var(--film-gutter), 10vw);
+  --story-width: min(38vw, 39rem);
+  --story-top: max(15svh, var(--open-ceiling, 0rem));
+  --story-bottom: auto;
+  --stage-wash: var(--high-left);
+  --title-size: clamp(3.25rem, 5.3vw, 6.55rem);
+  --title-weight: 430;
+  --title-track: -.032em;
+}
+.cinema .story-stage[data-beat="21"] {
+  --story-top: max(14svh, var(--open-ceiling, 0rem));
+  --story-bottom: auto;
+  --stage-wash: var(--high-wide);
+  --title-size: clamp(2.6rem, 4.05vw, 5rem);
+  --title-track: -.035em;
+  --title-weight: 420;
+  --copy-width: 31em;
+}
+
+/* A glass in the window, the same quay, and the boat on the open horizon. */
+.cinema .story-stage[data-beat="22"] {
+  --story-top: max(18svh, var(--open-ceiling, 0rem));
+  --story-bottom: auto;
+  --story-width: min(36vw, 36rem);
+  --stage-wash: var(--high-left);
+  --title-size: clamp(2.8rem, 4.55vw, 5.45rem);
+}
+.cinema .story-stage[data-beat="23"] { --story-width: min(34vw, 34rem); --story-drop: 7svh; --title-size: clamp(2.55rem, 3.8vw, 4.9rem); }
+.cinema .story-stage[data-beat="24"] {
+  --story-drop: 7svh;
+  --title-size: clamp(3.05rem, 5vw, 6.55rem);
+  --title-track: -.065em;
+  --copy-width: 36em;
+}
+.cinema .story-stage:is([data-beat="18"], [data-beat="21"], [data-beat="24"]) .screen-story {
+  margin-inline: auto;
+}
+
+/* At the return to the quay, the 2016 photograph keeps its full image and published credit. */
+.cinema .story-stage > .harbor-memory { display: none; }
+.cinema .story-stage[data-beat="23"] > .harbor-memory {
+  position: absolute;
+  z-index: 4;
+  display: block;
+  top: clamp(5rem, 13svh, 9rem);
+  right: max(var(--film-right), 8vw);
+  width: min(43vw, clamp(26.25rem, 35.5vw, 32.5rem));
+  margin: 0;
+  padding: clamp(.32rem, .48vw, .55rem);
+  color: #233d39;
+  background: #f2efe4;
+  box-shadow: 0 .45rem 2.1rem rgb(11 24 24 / .33), 0 0 0 1px rgb(19 39 38 / .2);
+  opacity: var(--archive-opacity, 0);
+  transform: translateY(calc((1 - var(--archive-opacity, 0)) * .65rem));
+  pointer-events: none;
+}
+.cinema .harbor-memory img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 602 / 337;
+  object-fit: contain;
+}
+.cinema .harbor-memory figcaption {
+  padding: .37rem .26rem .08rem;
+  font: 530 .78rem / 1.55 var(--sans);
+  letter-spacing: -.018em;
+  text-wrap: pretty;
+}
+.cinema .harbor-memory figcaption a {
+  color: #234c46;
+  font-weight: 650;
+  text-decoration: underline;
+  text-underline-offset: .16em;
+  pointer-events: auto;
+}
+.cinema .harbor-memory figcaption a:focus-visible { outline-color: #27564f; }
+.cinema .story-stage[data-beat="23"] > .harbor-memory:focus-within {
+  opacity: 1;
+  transform: none;
+}
+
+/* Only the image credit and tool opener stay on stage throughout the film. */
+.cinema .story-stage .screen-credit {
+  top: var(--credit-top, var(--trim));
+  right: var(--film-right);
+  max-width: min(55%, 25rem);
+  font: 480 .76rem / 1.4 var(--sans);
+  letter-spacing: .005em;
+  text-align: right;
+  pointer-events: none;
+}
+.cinema .story-stage .screen-credit span {
+  display: inline-block;
+  padding: .18rem .42rem .22rem;
+  color: #fcf9ed;
+  background: var(--credit-wash);
+  text-shadow: 0 1px 2px #1b2b29;
+}
+.cinema .story-stage .map-reading {
+  top: var(--credit-top, var(--trim));
+  left: var(--film-gutter);
+  padding: .22rem .42rem;
+  border: 0;
+  font-size: .77rem;
+  line-height: 1.45;
+}
+.cinema .story-stage .tide-gauge { right: var(--film-right); top: 26%; }
+.cinema .story-stage .compare-pair figcaption { top: 18%; }
+.cinema .story-stage .film-tools-toggle {
+  position: absolute;
+  z-index: 8;
+  right: var(--film-right);
+  bottom: var(--foot);
+  min-height: 2.75rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .52rem;
+  padding: .38rem .87rem;
+  border: 1px solid rgb(247 244 224 / .48);
+  border-radius: 2rem;
+  color: #fff9e8;
+  background: rgb(13 30 32 / .75);
+  font: 550 .82rem / 1.4 var(--sans);
+  white-space: nowrap;
+}
+.cinema .film-tools-toggle i {
+  position: relative;
+  display: block;
+  width: 1rem;
+  height: .85rem;
+  background: linear-gradient(to bottom, transparent 25%, currentColor 25% 34%, transparent 34% 65%, currentColor 65% 74%, transparent 74%);
+}
+.cinema .film-tools-toggle i::before, .cinema .film-tools-toggle i::after {
+  content: "";
+  position: absolute;
+  width: .18rem;
+  height: .36rem;
+  border-radius: 2px;
+  background: currentColor;
+}
+.cinema .film-tools-toggle i::before { top: .08rem; left: .27rem; }
+.cinema .film-tools-toggle i::after { bottom: .08rem; right: .21rem; }
+.cinema .story-stage[data-tools="open"] .film-tools-toggle { color: #152729; background: #f3e7ce; border-color: #f3e7ce; }
+.cinema .story-stage[data-tools="open"] .film-tools-toggle i { background: none; }
+.cinema .story-stage[data-tools="open"] .film-tools-toggle i::before,
+.cinema .story-stage[data-tools="open"] .film-tools-toggle i::after {
+  inset: 46% 0 auto;
+  width: 100%;
+  height: 1.5px;
+  transform: rotate(45deg);
+}
+.cinema .story-stage[data-tools="open"] .film-tools-toggle i::after { transform: rotate(-45deg); }
+.cinema .film-tools-toggle:hover { border-color: #fff7df; }
+
+.cinema .site-head.projecting {
+  opacity: 0;
+  transform: translateY(-105%);
+  pointer-events: none;
+  transition: opacity .2s ease, transform .24s ease;
+}
+.cinema:has(.story-stage[data-tools="open"]) .site-head.projecting,
+.cinema .site-head.projecting:focus-within {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+  background: rgb(11 29 31 / .96);
+}
+.cinema .story-stage[data-tools="open"] {
+  --open-floor: max(9.4rem, 18svh);
+  --open-ceiling: calc(var(--head) + 1.4rem);
+  --clock-clearance: calc(var(--head) + 2.25rem);
+  --credit-top: calc(var(--head) + .55rem);
+}
+.cinema .story-stage[data-tools="open"] .screen-story,
+.cinema .story-stage[data-tools="open"] .screen-story p { opacity: 1; }
+.cinema #film-panel, .cinema #film-rail {
+  visibility: hidden;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .19s ease, transform .25s ease, visibility 0s linear .25s;
+}
+.cinema #film-panel {
+  position: absolute;
+  z-index: 6;
+  inset: auto 0 0;
+  padding: .7rem var(--film-right) var(--foot) var(--film-gutter);
+  border-top: 1px solid rgb(245 236 211 / .3);
+  color: #faf6e9;
+  background: rgb(10 28 30 / .96);
+  transform: translateY(101%);
+}
+.cinema #film-rail {
+  display: grid;
+  top: 45%;
+  right: var(--film-right);
+  gap: 0;
+  padding: .3rem .5rem;
+  background: rgb(10 28 30 / .86);
+  transform: translate(.45rem, -50%);
+}
+.cinema #film-rail a { min-height: clamp(2.2rem, 5.5svh, 2.85rem); padding: .15rem .45rem; }
+.cinema #film-rail span { font-size: .77rem; }
+.cinema #film-rail b { font-size: .83rem; }
+.cinema #film-panel :is(a, button) { min-height: 2.75rem; display: inline-flex; align-items: center; }
+.cinema #film-panel :is(a, button, input):focus-visible, .cinema #film-rail a:focus-visible,
+.cinema .film-tools-toggle:focus-visible { outline: 2px solid #ffe4a6; outline-offset: 2px; }
+.cinema #film-panel .scene-track { height: 2.2rem; margin: 0; }
+.cinema #film-panel .scene-track::-webkit-slider-thumb { width: .83rem; height: .83rem; margin-top: calc(1px - .415rem); }
+.cinema #film-panel .frame-caption { gap: .55rem; font-size: .83rem; }
+.cinema #film-panel .frame-caption > span:last-child { flex-shrink: 0; }
+.cinema #film-panel .stage-controls { flex-wrap: wrap; gap: 0 1.3rem; padding-right: 7.25rem; }
+.cinema #film-panel .stage-controls :is(a, button) { font-size: .87rem; }
+.cinema .story-stage[data-tools="open"] :is(#film-panel, #film-rail),
+.cinema :is(#film-panel, #film-rail):focus-within {
+  visibility: visible;
+  opacity: 1;
+  pointer-events: auto;
+  transition-delay: 0s;
+}
+.cinema .story-stage[data-tools="open"] #film-panel, .cinema #film-panel:focus-within { transform: translateY(0); }
+.cinema .story-stage[data-tools="open"] #film-rail, .cinema #film-rail:focus-within { transform: translate(0, -50%); }
+.cinema .story-stage[data-tools="open"] .tide-gauge { right: calc(var(--film-right) + 7rem); }
+
+@media (max-width: 800px), (max-aspect-ratio: 1/1) {
+  .cinema .story-stage {
+    --film-gutter: max(5.6vw, 1.05rem, env(safe-area-inset-left));
+    --film-right: max(5.6vw, 1.05rem, env(safe-area-inset-right));
+    --trim: max(1rem, 2.6svh, env(safe-area-inset-top));
+    --phone-low: max(calc(3.8rem + var(--foot)), var(--phone-drop, 8svh), var(--open-floor, 0rem));
+    --phone-width: min(39rem, calc(100% - var(--film-gutter) - var(--film-right)));
+    --phone-wash: var(--low-wide);
+  }
+  .cinema .story-stage[data-beat] .cinema-shade { background: var(--phone-wash); }
+  .cinema .story-stage[data-beat] .screen-story {
+    inset: var(--phone-top, auto) var(--phone-right, auto) var(--phone-bottom, var(--phone-low)) var(--phone-left, var(--film-gutter));
+    width: var(--phone-width);
+    text-align: var(--phone-align, left);
+  }
+  .cinema .story-stage[data-beat] .screen-story h2 {
+    font-size: var(--phone-type, clamp(2.15rem, 7.3vw, 3.85rem));
+    line-height: 1.19;
+    margin: .18em 0 .27em;
+  }
+  .cinema .story-stage[data-beat] .screen-story p {
+    font-size: clamp(1rem, 2.3vw, 1.12rem);
+    line-height: 1.55;
+    max-width: var(--phone-copy, 31em);
+    margin-inline: var(--phone-margin, 0);
+  }
+  .cinema .story-stage .screen-chapter { justify-content: var(--phone-justify, flex-start); gap: .45rem; font-size: .78rem; }
+  .cinema .story-stage .screen-chapter span:first-child { gap: .42rem; font-size: .77rem; }
+  .cinema .story-stage .screen-chapter span:first-child::after { width: 1.1rem; }
+  .cinema .story-stage[data-beat="1"] { --phone-type: clamp(2.55rem, 8.7vw, 4.4rem); }
+  .cinema .story-stage[data-beat="2"] { --phone-type: clamp(2rem, 6.55vw, 3.5rem); }
+  .cinema .story-stage:is([data-beat="3"], [data-beat="9"], [data-beat="10"], [data-beat="15"], [data-beat="16"], [data-beat="19"]) {
+    --phone-wash: linear-gradient(0deg, #0b2529 0%, rgb(9 32 35 / .86) 19%, rgb(9 32 35 / .33) 34%, transparent 49%);
+    --phone-drop: 6svh;
+    --phone-copy: 28em;
+  }
+  .cinema .story-stage[data-beat="4"] { --phone-copy: 27em; }
+  .cinema .story-stage:is([data-beat="5"], [data-beat="6"]) {
+    --phone-type: clamp(1.9rem, 6.4vw, 3.3rem);
+    --phone-copy: 28em;
+    --phone-wash: linear-gradient(0deg, rgb(20 23 17 / .95), rgb(20 23 17 / .79) 16%, rgb(20 23 17 / .36) 29%, transparent 41%);
+  }
+  .cinema .story-stage .school-clock { right: var(--film-right); top: max(13svh, var(--clock-clearance, 0rem)); }
+  .cinema .school-clock b { font-size: clamp(3.25rem, 13vw, 6.7rem); }
+  .cinema .school-clock span { font-size: .83rem; }
+  .cinema .story-stage:is([data-beat="8"], [data-beat="20"], [data-beat="21"], [data-beat="22"]) {
+    --phone-top: max(13svh, var(--open-ceiling, 0rem));
+    --phone-bottom: auto;
+    --phone-wash: var(--high-wide);
+    --phone-copy: 28em;
+  }
+  .cinema .story-stage[data-beat="8"] {
+    --phone-align: right;
+    --phone-justify: flex-end;
+    --phone-margin: auto 0;
+    --phone-left: auto;
+    --phone-right: var(--film-right);
+    --phone-type: clamp(2.8rem, 9.6vw, 4.8rem);
+    --phone-copy: 22em;
+  }
+  .cinema .story-stage[data-beat="11"] { --phone-type: clamp(1.95rem, 6.6vw, 3.55rem); }
+  .cinema .story-stage[data-beat="12"] { --phone-type: clamp(2.08rem, 7.1vw, 3.65rem); }
+  .cinema .story-stage:is([data-beat="13"], [data-beat="14"]) { --phone-wash: var(--low-wide); --phone-copy: 27em; }
+  .cinema .story-stage[data-beat="14"] { --phone-drop: 10svh; }
+  .cinema .story-stage:is([data-beat="18"], [data-beat="21"], [data-beat="24"]) {
+    --phone-left: var(--film-gutter);
+    --phone-right: var(--film-right);
+    --phone-align: center;
+    --phone-justify: center;
+    --phone-margin: auto;
+    --phone-copy: 29em;
+  }
+  .cinema .story-stage[data-beat="18"] { --phone-type: clamp(1.95rem, 6.4vw, 3.55rem); }
+  .cinema .story-stage[data-beat="20"] { --phone-type: clamp(2.75rem, 9.5vw, 4.75rem); }
+  .cinema .story-stage[data-beat="21"] { --phone-top: max(14svh, var(--open-ceiling, 0rem)); }
+  .cinema .story-stage[data-beat="23"] { --phone-drop: 7svh; }
+  .cinema .story-stage[data-beat="23"] > .harbor-memory {
+    top: clamp(3.8rem, 11svh, 6.5rem);
+    inset-inline: 0;
+    width: min(87vw, 30rem, 66svh);
+    margin-inline: auto;
+    padding: .31rem;
+  }
+  .cinema .harbor-memory figcaption { padding: .29rem .2rem .07rem; font-size: .75rem; }
+  .cinema .story-stage[data-beat="23"][data-tools="open"] > .harbor-memory { visibility: hidden; }
+  .cinema .story-stage[data-beat="24"] { --phone-type: clamp(2.3rem, 8.4vw, 4.4rem); }
+  .cinema .story-stage .compare-pair figcaption { top: 15%; left: .55rem; right: .4rem; width: fit-content; padding: .37rem .45rem; }
+  .cinema .story-stage .screen-credit, .cinema .story-stage .map-reading { font-size: .75rem; }
+  .cinema .story-stage .tide-gauge { right: var(--film-right); top: 22%; }
+  .cinema .story-stage[data-tools="open"] {
+    --open-floor: max(calc(10rem + var(--foot)), 19svh);
+    --open-ceiling: calc(var(--head) + 7.7rem);
+    --clock-clearance: calc(var(--head) + 7.7rem);
+    --credit-top: calc(var(--head) + 5.95rem);
+  }
+  .cinema #film-rail {
+    inset: var(--head) 0 auto;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    justify-items: stretch;
+    padding: .15rem var(--film-right) .4rem var(--film-gutter);
+    background: rgb(10 28 30 / .96);
+    border-bottom: 1px solid rgb(250 237 208 / .26);
+  }
+  .cinema #film-rail, .cinema .story-stage[data-tools="open"] #film-rail, .cinema #film-rail:focus-within { transform: none; }
+  .cinema #film-rail a { justify-content: flex-start; min-height: 2.65rem; gap: .3rem; padding: .2rem .12rem; white-space: nowrap; }
+  .cinema #film-rail a[aria-current] { color: #ffdb96; }
+  .cinema #film-rail a b { display: inline; font-size: .775rem; }
+  .cinema #film-rail a span { font-size: .72rem; }
+  .cinema #film-rail a i { display: none; }
+  .cinema #film-panel { padding-top: .55rem; }
+  .cinema #film-panel .stage-controls { gap: 0 .8rem; padding-right: 6.65rem; }
+  .cinema #film-panel .stage-controls :is(a, button) { font-size: .81rem; }
+  .cinema #film-panel .stage-controls .sound-control { margin-left: 0; }
+  .cinema #film-panel .frame-caption { font-size: .77rem; }
+  .cinema #film-panel .frame-caption > span:last-child { gap: .5rem; }
+  .cinema .story-stage[data-tools="open"] .tide-gauge { right: var(--film-right); top: 36%; }
+}
+@media (max-width: 365px) {
+  .cinema #film-rail a span { display: none; }
+  .cinema #film-rail a { justify-content: center; }
+  .cinema #film-panel .scene-count { display: none; }
+  .cinema .story-stage .film-tools-toggle { padding-inline: .68rem; }
+}
+@media (max-height: 690px) and (max-width: 800px) {
+  .cinema .story-stage[data-tools="open"] .school-clock { display: none; }
+  .cinema .story-stage[data-tools="open"] .map-reading { display: none; }
+}
+@media (min-width: 801px) and (pointer: fine) {
+  html:has(> body.cinema) { scrollbar-width: thin; }
+  body.cinema { background-color: var(--paper); }
+  html:has(> body.cinema .site-head.projecting),
+  html:has(> body.cinema .site-head:not(.scrolled)) {
+    scrollbar-color: #70857e #152d2e;
+    background-color: #152d2e;
+  }
+}

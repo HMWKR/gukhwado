@@ -1,0 +1,193 @@
+.harbor-reading {
+  margin-block: 1.2rem 2rem;
+  border-block: 1px solid currentColor;
+}
+.harbor-reading > summary {
+  padding: .8rem .2rem;
+  cursor: pointer;
+  font-weight: 650;
+}
+.harbor-reading[open] > summary { margin-bottom: .55rem; }
+.harbor-reading[open] { padding-bottom: 1rem; }
+.harbor-explore {
+  --chart-sea: #172d30;
+  --chart-gold: #f5c88f;
+  min-inline-size: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  color: inherit;
+  font-family: var(--sans, sans-serif);
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+.harbor-explore .harbor-sr,
+.harbor-explore .harbor-radio {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  border: 0;
+  clip-path: inset(50%);
+  overflow: hidden;
+  white-space: nowrap;
+}
+.harbor-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.04fr) minmax(0, 1fr);
+  grid-template-areas: "map tabs" "map notes" "source source";
+  grid-template-rows: auto 1fr auto;
+  align-items: start;
+  column-gap: clamp(1rem, 3vw, 2.5rem);
+  row-gap: .95rem;
+}
+.harbor-tabs {
+  grid-area: tabs;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border-bottom: 1px solid currentColor;
+}
+.harbor-tab {
+  position: relative;
+  display: grid;
+  align-items: center;
+  justify-items: center;
+  min-height: 46px;
+  padding: .45rem .15rem;
+  cursor: pointer;
+  font-size: clamp(.78rem, 1.4vw, .9rem);
+  font-weight: 580;
+  line-height: 1.45;
+  text-align: center;
+}
+.harbor-tab::after {
+  content: "";
+  position: absolute;
+  inset: auto .1rem -1px;
+  height: 3px;
+  background: currentColor;
+  transform: scaleX(0);
+}
+.harbor-radio[value="leaders"]:focus-visible ~ .harbor-layout [data-team="leaders"],
+.harbor-radio[value="elders"]:focus-visible ~ .harbor-layout [data-team="elders"],
+.harbor-radio[value="women"]:focus-visible ~ .harbor-layout [data-team="women"] {
+  outline: 2px solid currentColor;
+  outline-offset: -3px;
+}
+.harbor-radio[value="leaders"]:checked ~ .harbor-layout [data-team="leaders"]::after,
+.harbor-radio[value="elders"]:checked ~ .harbor-layout [data-team="elders"]::after,
+.harbor-radio[value="women"]:checked ~ .harbor-layout [data-team="women"]::after { transform: scaleX(1); }
+.harbor-explore .harbor-plate {
+  position: relative;
+  display: flex;
+  flex-flow: column;
+  align-items: center;
+  justify-content: center;
+  align-self: start;
+  grid-area: map;
+  min-width: 0;
+  margin: 0;
+  padding: .55rem .65rem .72rem;
+  background-color: var(--chart-sea);
+  background-image: radial-gradient(ellipse at 35% 42%, #28464a 0%, transparent 68%);
+  color: #e8ecdd;
+}
+.harbor-plate .coast-map {
+  width: 100%;
+  height: clamp(14rem, 36vh, 20.5rem);
+  flex: 0 0 auto;
+  overflow: visible;
+  color: #e8ecdd;
+}
+.harbor-plate .coast-map text {
+  fill: #ebefdf;
+  font: 550 17px var(--sans, sans-serif);
+  stroke: var(--chart-sea);
+  stroke-width: 2px;
+  paint-order: stroke;
+}
+.harbor-plate .coast-map .north-arrow text { font: 12px var(--mono, monospace); }
+.harbor-plate .chart-guides { opacity: .31; }
+.harbor-plate .land { fill: #3e5a58; stroke: #859994; stroke-width: 1.4; }
+.harbor-plate .banks { opacity: .15; stroke: #a1b7ad; stroke-width: 2.5; stroke-dasharray: 1 6; }
+.harbor-plate .harbor-point { fill: #b8c9ba; }
+.harbor-plate .leader, .harbor-plate .north-arrow { opacity: .8; }
+.harbor-radio[value="leaders"]:checked ~ .harbor-layout :is(.land-north, .land-main),
+.harbor-radio[value="women"]:checked ~ .harbor-layout .land {
+  stroke: #ffe4bf;
+  fill: #b99363;
+  stroke-width: 2.2;
+}
+.harbor-radio[value="elders"]:checked ~ .harbor-layout .harbor-point {
+  r: 5.5px;
+  fill: var(--chart-gold);
+  stroke: #f3c68a;
+  stroke-opacity: .34;
+  stroke-width: 10px;
+  paint-order: stroke;
+}
+.harbor-radio[value="women"]:checked ~ .harbor-layout .banks {
+  stroke: var(--chart-gold);
+  stroke-width: 5;
+  stroke-dasharray: 1 6;
+  opacity: 1;
+}
+.harbor-explore .harbor-map-key {
+  flex: 0 0 auto;
+  margin: 0;
+  padding: .35rem .1rem 0;
+  color: #f5d1a1;
+  font: 550 .79rem/1.5 var(--sans, sans-serif);
+}
+.harbor-map-key::before { content: "●"; margin-right: .45em; font-size: .72em; }
+.harbor-explore [data-for-team] { display: none; }
+.harbor-radio[value="leaders"]:checked ~ .harbor-layout [data-for-team="leaders"],
+.harbor-radio[value="elders"]:checked ~ .harbor-layout [data-for-team="elders"],
+.harbor-radio[value="women"]:checked ~ .harbor-layout [data-for-team="women"] { display: revert; }
+.harbor-margin { grid-area: notes; align-self: center; }
+.harbor-note strong {
+  display: block;
+  margin: 0 0 .6rem;
+  font: 600 clamp(1.45rem, 2.7vw, 2.15rem)/1.35 var(--serif, serif);
+  letter-spacing: -.055em;
+}
+.harbor-note p, .harbor-explore .harbor-shared {
+  margin: 0;
+  font: 430 clamp(.93rem, 1.3vw, 1.03rem)/1.78 var(--sans, sans-serif);
+}
+.harbor-explore .harbor-shared {
+  margin-top: 1rem;
+  padding-top: .67rem;
+  border-top: 1px solid color-mix(in srgb, currentColor 26%, transparent);
+  font-size: .81rem;
+}
+.harbor-explore .harbor-provenance {
+  grid-area: source;
+  margin: 0;
+  font: 440 .77rem/1.65 var(--sans, sans-serif);
+}
+.harbor-provenance span { display: block; }
+.harbor-provenance a { color: inherit; text-decoration: underline; text-underline-offset: .16em; }
+@media (max-width: 649px) {
+  .harbor-layout {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "tabs" "map" "notes" "source";
+    grid-template-rows: auto;
+    gap: .75rem;
+  }
+  .harbor-plate .coast-map { height: clamp(13rem, 32svh, 17.5rem); }
+  .harbor-note strong { margin-bottom: .38rem; }
+  .harbor-explore .harbor-shared { margin-top: .55rem; padding-top: .45rem; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .harbor-tab::after { transition: transform .18s ease; }
+  .harbor-plate :is(.land, .banks, .harbor-point) {
+    transition: fill .25s, stroke .25s, opacity .25s, stroke-width .25s;
+  }
+}
+@media (forced-colors: active) {
+  .harbor-tab::after { background: CanvasText; }
+  .harbor-plate :is(.coast-map, .harbor-map-key) { forced-color-adjust: none; }
+  .harbor-explore .harbor-plate { forced-color-adjust: none; }
+}

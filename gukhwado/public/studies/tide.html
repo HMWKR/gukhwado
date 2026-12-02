@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f4eb">
+  <title>물이 빠지면, 길이 보인다 · 국화도 조석 원리도</title>
+  <style>
+    @font-face{font-family:IslandSans;src:url("../vendor/fonts/noto-sans-kr.woff2") format("woff2");font-weight:200 900;font-display:swap}
+    @font-face{font-family:IslandSerif;src:url("../vendor/fonts/noto-serif-kr.woff2") format("woff2");font-weight:200 900;font-display:swap}
+    :root{color-scheme:light;--ink:#172e2b;--muted:#495e56;--paper:#f6f4eb;--rule:#c1c9b9;--serif:IslandSerif,"AppleMyungjo","Batang",serif;--sans:IslandSans,"Apple SD Gothic Neo","Malgun Gothic",sans-serif}
+    *{box-sizing:border-box}
+    body{margin:0;background:var(--paper);color:var(--ink);font:400 1rem/1.6 var(--sans);word-break:keep-all;overflow-wrap:anywhere}
+    a{color:inherit;text-underline-offset:.24em}
+    a:focus-visible{outline:3px solid #875700;outline-offset:4px}
+    .wrapper{max-width:1380px;margin:auto;padding-inline:clamp(1.15rem,5.6vw,5.5rem)}
+    .mast{display:flex;align-items:center;justify-content:space-between;gap:1rem;min-height:4.6rem;border-bottom:1px solid var(--rule)}
+    .mast a{display:inline-flex;min-height:44px;align-items:center;gap:.6rem;text-decoration:none;font-size:.89rem;font-weight:570}
+    .mast strong{font:600 1.27rem var(--serif);letter-spacing:-.065em}
+    .back-arrow{font-size:1.15em}
+    .study{min-width:0;margin:0;padding:0;border:0}
+    .sr,.tide-input{position:absolute;width:1px;height:1px;overflow:hidden;margin:-1px;padding:0;clip-path:inset(50%);white-space:nowrap;border:0}
+    .workspace{
+      --exposure:0;--shoal-width:7;--water:0.46;
+      display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);
+      grid-template-areas:"intro map" "control map" "notes map";grid-template-rows:auto auto 1fr;
+      gap:clamp(1.4rem,4vh,3rem) clamp(2rem,6.1vw,6rem);padding-block:clamp(1.55rem,4.8vw,4.5rem);
+    }
+    .intro{grid-area:intro;padding-top:clamp(0rem,3.2vh,2rem)}
+    .kind{margin:0 0 .72rem;font-size:.83rem;letter-spacing:.075em;color:var(--muted);font-weight:650}
+    h1{margin:0;font:500 clamp(2.6rem,4.9vw,5.1rem)/1.24 var(--serif);letter-spacing:-.087em}
+    h1 span{display:block}
+    .lead{max-width:27em;margin:1.15rem 0 0;line-height:1.76;color:var(--muted)}
+    .control{grid-area:control}
+    .control-heading{margin:0 0 .65rem;font-size:.93rem;font-weight:650}
+    .switches{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.28rem}
+    .switches label{
+      display:flex;align-items:center;justify-content:center;gap:.37rem;min-height:52px;padding:.28rem .25rem;
+      background:#efeee3;border:1px solid #a8b5a8;border-radius:.18rem;cursor:pointer;color:#2c463d;font-size:clamp(.8rem,1.12vw,.99rem);font-weight:560;text-align:center;touch-action:manipulation;
+    }
+    .switches label:before{content:"";display:block;flex:none;width:.56rem;height:.56rem;border-radius:50%;border:1px solid currentColor}
+    .switches label:hover{background:#e3e7d9}
+    #water-high:checked ~ .workspace label[for="water-high"],
+    #water-middle:checked ~ .workspace label[for="water-middle"],
+    #water-low:checked ~ .workspace label[for="water-low"]{background:#264c43;border-color:#264c43;color:#fff9e9}
+    #water-high:checked ~ .workspace label[for="water-high"]:before,
+    #water-middle:checked ~ .workspace label[for="water-middle"]:before,
+    #water-low:checked ~ .workspace label[for="water-low"]:before{background:currentColor;box-shadow:inset 0 0 0 2px #264c43}
+    #water-high:focus-visible ~ .workspace label[for="water-high"],
+    #water-middle:focus-visible ~ .workspace label[for="water-middle"],
+    #water-low:focus-visible ~ .workspace label[for="water-low"]{outline:3px solid #875700;outline-offset:2px}
+    .notes{grid-area:notes;align-self:start}
+    .state-copy{display:none;margin:0;padding:.22rem 0 .22rem 1rem;border-left:2px solid #967849;min-height:5.35rem}
+    .state-copy h2{margin:0;font:570 clamp(1.27rem,1.8vw,1.65rem)/1.44 var(--serif);letter-spacing:-.045em}
+    .state-copy p{margin:.35rem 0 0;line-height:1.65;color:var(--muted);font-size:.94rem}
+    #water-high:checked ~ .workspace .state-high,
+    #water-middle:checked ~ .workspace .state-middle,
+    #water-low:checked ~ .workspace .state-low{display:block}
+    #water-middle:checked ~ .workspace{--exposure:.76;--shoal-width:4;--water:.21}
+    #water-low:checked ~ .workspace{--exposure:1;--shoal-width:8;--water:0}
+    .scope{margin:1.35rem 0 0;font-size:.84rem;line-height:1.7;color:var(--muted)}
+    .chart{grid-area:map;margin:0;display:flex;flex-direction:column;min-width:0}
+    .chart-frame{position:relative;flex:auto;display:grid;align-content:center;justify-items:center;overflow:hidden;min-height:31rem;background:#1f4247;color:#f4f0d9;isolation:isolate}
+    .chart-frame:before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse at 72% 17%,#365559 0%,transparent 62%),radial-gradient(ellipse at 12% 92%,#143438 0%,transparent 64%),radial-gradient(#9fb7a936 .65px,transparent .9px);background-size:auto,auto,6px 6px}
+    .chart-frame:after{content:"";position:absolute;inset:0;z-index:-1;background:#163942;opacity:var(--water);transition:opacity .45s ease}
+    .chart-svg{display:block;width:100%;height:clamp(31rem,60vh,42rem);overflow:visible}
+    .grid-lines{fill:none;stroke:#dde3d3;stroke-width:.65;opacity:.18}
+    .island{fill:url(#land-grain);stroke:#d9dec0;stroke-width:1.35;stroke-linejoin:round}
+    .bank{fill:none;stroke-linecap:round;stroke:#f7c87d;opacity:var(--exposure);stroke-width:var(--shoal-width);transition:opacity .42s ease,stroke-width .42s ease}
+    #water-middle:checked ~ .workspace .bank{stroke-dasharray:2 5}
+    .lead-line{stroke:#dde3ce;stroke-width:1;fill:none}
+    .label{fill:#f5f4e6;font:600 14.2px var(--serif);paint-order:stroke;stroke:#203e42;stroke-width:2px;stroke-linejoin:round}
+    .code{fill:#ffe2a8;font:600 12px var(--sans);paint-order:stroke;stroke:#203e42;stroke-width:1.8px}
+    .north-arrow{stroke:#e4e5cf;stroke-width:1.25;fill:none}
+    .north-letter{fill:#ecedd8;font:550 10px var(--sans)}
+    .map-foot{position:absolute;inset:auto 1.05rem .8rem;display:flex;align-items:center;gap:.5rem;font-size:.75rem;color:#f5e7c8}
+    .sample{width:1.5rem;height:3px;background:#f2c887}
+    figcaption{padding-top:.62rem;color:var(--muted);font-size:.8rem;line-height:1.55}
+    .sources{display:flex;flex-wrap:wrap;gap:.25rem 1.4rem;align-items:center;padding:.7rem 0 1.5rem;border-top:1px solid var(--rule);font-size:.82rem;color:var(--muted)}
+    .sources a{min-height:44px;display:inline-flex;align-items:center}
+    @media(max-width:780px){
+      .mast{min-height:3.55rem}
+      .workspace{grid-template-columns:minmax(0,1fr);grid-template-areas:"intro" "control" "map" "notes";gap:1.05rem;padding-block:1.55rem 1.7rem}
+      .intro{padding:0}.kind{margin-bottom:.25rem}h1{font-size:clamp(2.1rem,8.2vw,3.7rem)}
+      h1 span{display:inline}.lead{margin-top:.55rem;font-size:.93rem}.control-heading{margin-bottom:.35rem}
+      .chart-frame{min-height:0}.chart-svg{height:clamp(20rem,48svh,31rem)}
+      .switches label{font-size:.86rem;min-height:46px}.scope{margin:1rem 0 0}.state-copy{min-height:0}
+      .map-foot{inset:auto .7rem .55rem;font-size:.7rem}
+    }
+    @media(max-width:345px){.wrapper{padding-inline:.8rem}.switches label{gap:.22rem;font-size:.79rem}.switches label:before{width:.45rem;height:.45rem}}
+    @media(prefers-reduced-motion:reduce){.chart-frame:after,.bank{transition:none}}
+    @media(forced-colors:active){.switches label{border:1px solid CanvasText}.switches label:before{forced-color-adjust:none}.switches label:hover{outline:1px solid Highlight}.chart-frame{forced-color-adjust:none}}
+  </style>
+</head>
+<body>
+  <div class="wrapper">
+    <header class="mast">
+      <strong>국화도</strong>
+      <a href="../#scene-03-3"><span class="back-arrow" aria-hidden="true">←</span> 본편의 썰물 장면</a>
+    </header>
+    <main>
+      <fieldset class="study">
+        <legend class="sr">지도에 표시할 물높이</legend>
+        <input class="tide-input" type="radio" name="tide" value="high" id="water-high" checked aria-describedby="high-description">
+        <input class="tide-input" type="radio" name="tide" value="middle" id="water-middle" aria-describedby="middle-description">
+        <input class="tide-input" type="radio" name="tide" value="low" id="water-low" aria-describedby="low-description">
+        <div class="workspace">
+          <header class="intro">
+            <p class="kind">국화도 조석 원리도</p>
+            <h1><span>물이 빠지면,</span> <span>길이 보인다</span></h1>
+            <p class="lead">가운데 국화도를 두고 북쪽에 매박섬, 남쪽에 도지섬이 있습니다. 물높이를 바꾸며 섬 사이를 살펴보세요.</p>
+          </header>
+          <div class="control">
+            <p class="control-heading" aria-hidden="true">물높이</p>
+            <div class="switches">
+              <label for="water-high">물이 찼을 때</label>
+              <label for="water-middle">중간 물높이</label>
+              <label for="water-low">물이 빠졌을 때</label>
+            </div>
+          </div>
+          <section class="notes" aria-label="선택한 물높이 해설">
+            <div class="state-copy state-high">
+              <h2>물 위로 세 섬이 보입니다.</h2>
+              <p id="high-description">남쪽 풀등과 북쪽 바닷길이 물에 잠긴 모습입니다. 섬의 윤곽 사이에 바다가 이어집니다.</p>
+            </div>
+            <div class="state-copy state-middle">
+              <h2>물 사이로 길의 자리가 비칩니다.</h2>
+              <p id="middle-description">밝은 점선은 두 길이 놓인 방향을 함께 짚어 줍니다. 이 단계에서는 어느 쪽 길이 먼저 드러나는지 정하지 않았습니다.</p>
+            </div>
+            <div class="state-copy state-low">
+              <h2>가운데 섬에서 두 길이 이어집니다.</h2>
+              <p id="low-description">밝은 선을 따라가 보세요. 남쪽은 도지섬 풀등(GH3), 북쪽은 매박섬 바닷길(GH7)입니다.</p>
+            </div>
+            <p class="scope">세 단계는 물에 잠기고 드러나는 원리를 설명합니다. 실제 표고·조석 시각·통행 가능 여부는 표시하지 않습니다.</p>
+          </section>
+          <figure class="chart">
+            <div class="chart-frame">
+              <svg viewBox="130 173 335 460" class="chart-svg" role="img" aria-labelledby="chart-title chart-description">
+                <title id="chart-title">물높이에 따라 달라지는 국화도와 두 부속섬</title>
+                <desc id="chart-description">가운데 국화도, 북쪽 매박섬, 남쪽 도지섬. GH7은 북쪽 바닷길, GH3는 남쪽 풀등입니다.</desc>
+                <defs>
+                  <pattern id="land-grain" patternUnits="userSpaceOnUse" width="5" height="5">
+                    <rect width="5" height="5" fill="#a6b6a0"/>
+                    <path d="M-.5 1L1 -.5M2.5 5.5l3 -3" stroke="#778f80" stroke-width=".6"/>
+                  </pattern>
+                </defs>
+                <path class="grid-lines" d="M133 270H461M133 400H461M133 530H461M196 180V620M281 180V620M366 180V620"/>
+                <!-- The path coordinates use the same schematic curves as the film atlas. -->
+                <path class="bank north-bank" d="M255 286 Q270 331 294 365"/>
+                <path class="bank south-bank" d="M202 556 Q214 530 232 501"/>
+                <!-- Coast polygons are embedded from ../media/coastline.json so this study also works offline without JavaScript. -->
+                <polygon class="island north" points="253,293 255,295 256,295 258,294 260,293 262,291 264,288 264,283 265,278 265,275 268,267 270,263 275,261 277,259 275,258 274,258 272,259 270,257 268,247 267,244 267,241 266,239 268,237 268,234 268,233 269,231 267,226 265,223 262,217 257,214 256,213 253,208 250,207 249,206 247,203 244,205 244,207 249,209 250,211 251,216 251,222 252,228 254,237 253,240 253,242 254,247 255,251 255,253 256,254 260,257 261,261 260,266 258,268 254,275 255,278 257,282 256,285 255,289 253,293"/>
+                <polygon class="island main" points="235,503 244,490 247,486 250,485 253,484 259,482 261,480 262,478 264,475 265,474 264,471 272,457 275,452 279,451 283,451 284,449 285,446 288,443 301,433 313,425 322,424 326,431 327,432 343,430 343,429 342,421 340,421 340,420 342,416 341,413 339,412 336,412 333,410 329,408 327,408 324,406 311,395 305,387 302,378 300,373 300,365 300,364 303,363 306,361 306,358 304,356 299,357 296,356 294,356 292,357 291,360 289,361 286,368 281,380 277,389 273,392 269,397 266,401 267,406 262,414 258,415 255,422 251,428 251,430 249,434 246,438 243,442 241,446 239,448 238,451 238,453 235,458 226,469 222,474 219,477 215,478 214,478 212,478 207,481 208,485 208,486 210,487 211,488 211,490 209,494 209,496 211,498 214,499 217,501 217,503 218,507 220,510 221,513 223,514 228,513 235,503"/>
+                <polygon class="island south" points="184,598 186,591 188,588 189,584 191,583 194,581 196,579 199,573 202,571 204,565 204,561 208,554 213,548 212,548 207,551 205,549 201,547 195,551 191,553 182,557 179,559 177,563 177,567 178,570 180,575 181,579 177,586 179,592 179,594 178,597 178,599 179,600 184,598"/>
+                <g class="lead-line">
+                  <path d="M267 251 L287 243"/>
+                  <path d="M304 388 L325 372"/>
+                  <path d="M195 573 L218 572"/>
+                  <path d="M273 327 L302 315 H313"/>
+                  <path d="M216 532 L184 521 H176"/>
+                </g>
+                <text x="293" y="247" class="label">매박섬</text>
+                <text x="331" y="376" class="label">국화도</text>
+                <text x="224" y="576" class="label">도지섬</text>
+                <text x="317" y="319" class="code">GH7</text>
+                <text x="172" y="525" text-anchor="end" class="code">GH3</text>
+                <circle cx="356" cy="427" r="2.5" fill="#ffe9ae"/>
+                <path class="lead-line" d="M356 427 L372 440"/>
+                <text x="375" y="446" class="label">국화항</text>
+                <path class="north-arrow" d="M414 226v-23m-4 8 4-8 4 8"/>
+                <text x="414" y="196" text-anchor="middle" class="north-letter">북</text>
+              </svg>
+              <div class="map-foot" aria-hidden="true"><span class="sample"></span> 물이 빠지며 드러나는 길</div>
+            </div>
+            <figcaption>북쪽 GH7 바닷길 곁에는 조개껍질 해변(GH8)이 따로 있습니다.</figcaption>
+          </figure>
+        </div>
+      </fieldset>
+    </main>
+    <footer class="sources">
+      <a href="https://www.khoa.go.kr/swtc/mobile.do">방문 날짜의 물때 확인 · 국화도 선택</a>
+      <a href="https://tour.hscity.go.kr/geopark/tour/g8.jsp">화성국가지질공원 지점 해설</a>
+      <a href="https://www.openstreetmap.org/copyright">해안선 © OpenStreetMap contributors · ODbL</a>
+    </footer>
+  </div>
+</body>
+</html>

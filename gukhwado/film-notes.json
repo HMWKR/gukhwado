@@ -1,0 +1,120 @@
+{
+  "title": "국화도 스크롤 여행의 창작 영상",
+  "created": "2026-12-02",
+  "updated": "2026-12-03",
+  "description": "서해의 물과 포구, 국화도의 문헌에 나오는 장소를 창작 영상으로 풀었다. 아래 여섯 초기 숏 가운데 다섯 편은 로컬 LTX에서 텍스트로 생성했고, 굴 장면은 로컬 Z-Image로 만든 그림을 LTX의 첫 프레임으로 사용했다. 추가 네 숏은 이 PC에서 새로 만든 시작 이미지와 로컬 LTX로 제작했다. 실제 현장 자료는 장면별 기록에 별도로 표기했다.",
+  "additionalProduction": {
+    "title": "항적, 남쪽 조약돌, 접힌 바위와 북쪽 조개껍질 해빈",
+    "notes": "production/shore-macro-notes.json",
+    "contents": "제작 근거와 열어 본 사진, 선택·기각 사유, 각 시작 프레임과 로컬 모델 프롬프트·시드, ComfyUI 그래프, 후처리, 포스터와 영상 디코딩 측정값",
+    "filmEdit": "tools/edit_film.py",
+    "shots": [
+      {"id": "wake", "filmTimeSeconds": [0, 4], "video": "public/media/film/wake.mp4", "loop": "public/media/film/wake-loop.mp4"},
+      {"id": "south-shore", "filmTimeSeconds": [39, 47], "video": "public/media/studies/south-shore.mp4"},
+      {"id": "fold-shore", "filmTimeSeconds": [47, 53], "video": "public/media/studies/fold-shore.mp4"},
+      {"id": "north-shore", "filmTimeSeconds": [60, 64], "video": "public/media/studies/north-shore.mp4"}
+    ],
+    "comparisonTimeSeconds": [64, 68],
+    "schoolNotes": "production/school-notes.json"
+  },
+  "generator": {
+    "application": "ComfyUI 0.43.0",
+    "runtime": "Python 3.13.15, PyTorch 2.15.0+cu132",
+    "defaultMode": "text-to-video",
+    "hardware": "NVIDIA GeForce RTX 5060 Ti, 16 GB",
+    "model": "LTX-2.5 22B Distilled",
+    "source": "https://huggingface.co/Lightricks/LTX-2.5",
+    "license": "https://github.com/Lightricks/LTX-2/blob/main/LICENSE-2_x",
+    "weights": {
+      "transformer": "ltx-2.5-22b-distilled-transformer-comfy-int8-convrot.safetensors",
+      "textEncoder": "gemma4-12b-with-proj-ltx-2.5-comfy-int8-convrot.safetensors",
+      "videoVAE": "ltx-2.5-video-vae-bf16.safetensors",
+      "audioVAE": "ltx-2.5-audio-vae-bf16.safetensors",
+      "upscaler": "ltx-2.5-latent-spatial-upscaler-x2-bf16-1.0.safetensors"
+    },
+    "workflow": {
+      "localTemplate": "C:/AI/workflows/ltx25_i2v_int8.json",
+      "adaptation": "In the local template, wire 398:356 directly into 398:377.video_latent, and 398:348 directly into 398:340.video_latent. Remove 395, 398:350, 398:351, 398:357, 398:349 and 398:363. Keep the joint audio/video diffusion latent, omit the final audio decoding node 398:358 and its connection to CreateVideo. Use the shot seed in both RandomNoise nodes.",
+      "sampleSize": [640, 352],
+      "outputSize": [1280, 704],
+      "frames": 97,
+      "fps": 24,
+      "videoCFG": 1,
+      "audioCFG": 1,
+      "sampler": "euler_ancestral",
+      "baseSigmas": [1, 0.99375, 0.9875, 0.98125, 0.975, 0.909375, 0.725, 0.421875, 0],
+      "upscaleSigmas": [0.85, 0.725, 0.4219, 0],
+      "vaeTiling": {"tile": 512, "overlap": 64, "timeWindow": 64, "timeOverlap": 16},
+      "negativePrompt": "letters, captions, subtitle, logo, watermark rendered as text, human closeup, fake analog scratches, excessive contrast, oversaturation, garish turquoise, artificial lens flare, abrupt focus change, duplicated objects, jump cut, rolling horizon, time lapse, frantic camera, heavy surf, looping pattern, CGI, painterly illustration"
+    }
+  },
+  "web": {
+    "directory": "public/media/film",
+    "encoder": "FFmpeg 9.0.2",
+    "video": "libx264, slow preset, CRF 21, yuv420p, no audio, fixed closed GOP of 12 frames at 24 fps, no B frames, scene cut detection disabled, MP4 faststart. Preserve source tags, including the ComfyUI prompt, and add an artistic-reconstruction provenance tag.",
+    "poster": "WebP, 1280×704, first frame of the matching final video, quality 89, compression level 6"
+  },
+  "shots": [
+    {
+      "id": "approach",
+      "subject": "배에서 만나는 서해의 아침",
+      "seed": 681214,
+      "renderSeconds": 157.5,
+      "prompt": "A single unbroken opening shot for an intimate Korean island travel film. Camera at the standing eye height of a visitor on the deck of a slow passenger boat, looking out across the Yellow Sea on Korea's west coast. A small weathered blue-and-cream Korean coastal workboat floats in the middle distance a little right of the center of the frame, its white wheelhouse and simple mast readable against dark water. The boat stays within the middle third of the shot. Beyond it an arc of low, softly rounded pine-covered island ridges dissolves into silvery sea haze. The camera glides toward the water and the low islands very slowly like the gentle advance of the ferry. Small ripples slide past beneath the viewer, gently rocking the distant vessel. Late morning blue-grey daylight, a break in the delicate cloud cover sends pale silver glints over deep slate teal water. Low horizon, generous open sky and dark water with space on the left, realistic Korean west coast maritime atmosphere, fine film grain, restrained colors. One steady level shot with no cuts. Just soft water and wind."
+    },
+    {
+      "id": "pine",
+      "subject": "솔가지 설화에서 가져온 수면의 모티프",
+      "seed": 237640,
+      "renderSeconds": 114.0,
+      "prompt": "A single fine dry pine twig lies diagonally on the surface of a quiet Korean tidal inlet. It is a small crooked warm brown twig with one fork and a few dried pine needles, not a log. Close overhead film shot. The entire twig is visible across the center of the widescreen frame, with an open margin of dark blue-green water around it. Soft reflections of a grey coastal sky, subtle below-surface depth, beautiful silver-edged ripples. The thin twig slowly drifts a few centimetres, turns just a few degrees and bobs with one passing ripple. The camera tracks its quiet movement in real time and holds the tip of the twig in focus. Intimate natural light, tactile film photography, calm cool palette, quiet unbroken shot, no cuts. The frame contains only the one small twig, water and its delicate reflection. No people, no animal or snake, no other debris. A faint natural water sound."
+    },
+    {
+      "id": "tide",
+      "subject": "젖은 모래로 스며들고 물러나는 잔물결",
+      "seed": 411927,
+      "renderSeconds": 93.4,
+      "prompt": "A contemplative close-up on the Korean Yellow Sea shore. Look diagonally down at a luminous film of very shallow water slipping over fine wet grey sand. The sand has subtle irregular natural ripple marks and tiny mineral grains. One delicate curved translucent tongue of water advances from the upper right across the center of the image, thins over the sand, then draws back slightly. Tiny soft ripples catch a silver-blue reflection of the sky; lower-left wet sand holds a little subdued warm earth color. Real-time close observation at ankle height, slow and level camera, photographic natural light with gentle contrast and clearly visible texture, a single continuous shot. A quiet asymmetric composition with room around the moving water edge. Nothing else in the frame: no people, islands, shells, objects, paths or large breaking waves. Water gently laps on damp sand."
+    },
+    {
+      "id": "quay",
+      "subject": "포구의 계선주와 소금기 밴 밧줄",
+      "seed": 550307,
+      "renderSeconds": 333.5,
+      "prompt": "A quiet continuous close-up from an observational film about work in a small Korean fishing harbor. One squat weatherworn cast-iron mooring bollard bolted into a wet grey concrete landing, with an old thick hemp hawser wrapped twice around its base. Salt crystals have dried between the rope fibres and on the rubbed rust-brown iron. The fixed camera is low and looks slightly down. The bollard and two heavy turns of rope remain absolutely still in the center of the frame; a soft band of blue-green harbor water behind the quay is the only thing moving. Gently shifting ripples make silvery reflections in the background, with no passing boat or people. The well-used quay is damp and simple. Cool west-coast daylight, muted mineral textures, shallow depth of field, quiet readable contours. Hold a single stable composition for the whole take. The rope stays coiled, no one handles it, no visible writing."
+    },
+    {
+      "id": "pennant",
+      "subject": "뱃기의 기억을 떠올리는 무지 천",
+      "seed": 758109,
+      "renderSeconds": 199.3,
+      "prompt": "An intimate cinematic close-up of a small plain weather-faded piece of oat-grey cotton tied with a simple cord near the top of a slim wooden boat pole. The one piece of cloth is a quiet horizontal rectangle about a hand long, uneven loose fibres on its outside hem, gentle folds, no image, icon, lettering, insignia, pattern or distinct bright color. Its tied end stays at the center of the frame while a light breeze gently lifts and settles the free edge once or twice. A few fibres barely move. The wood and pole stay still. Hazy silver-blue sea and soft open sky form an indistinct background. Natural diffuse coastal light on the weave, subdued cool palette, truly minimal close composition. One unbroken steady shot, no camera swing or zoom. Frame only this little fragment of cloth and part of the wood, no boat deck, people, gathering or ceremony."
+    },
+    {
+      "id": "oysters",
+      "subject": "물 빠진 거친 암반에 붙은 굴 껍데기",
+      "mode": "locally generated original image to video",
+      "seed": 615204,
+      "renderSeconds": 197.6,
+      "rejectedTrials": [
+        {"seed": 303761, "reason": "표면이 원형·방사형으로 반복돼 굴 외형에 맞지 않았다."},
+        {"seed": 809416, "reason": "껍데기가 납작한 돌처럼 보이고 관 모양이 생겼다."}
+      ],
+      "firstFrame": {
+        "path": "production/oysters-first-frame.png",
+        "sha256": "85730433c3c5c649fc34ce92cbe1206e4ba49552daa9526fda8998e955807487",
+        "origin": "새로 생성한 자체 정지 이미지. 후보 네 장 중 껍데기가 닫혀 있고 암반과 구분되는 장면을 선택했다.",
+        "model": "Z-Image-Turbo",
+        "renderSeconds": 27.2,
+        "source": "https://huggingface.co/Comfy-Org/z_image_turbo",
+        "weights": ["z_image_turbo_bf16.safetensors", "qwen_3_4b.safetensors", "ae.safetensors"],
+        "localTemplate": "C:/AI/workflows/zimage_t2i.py",
+        "settings": {"seed": 701609, "width": 1280, "height": 704, "steps": 8, "cfg": 1, "shift": 3, "sampler": "res_multistep", "scheduler": "simple", "denoise": 1},
+        "prompt": "Natural history magazine macro photograph, a horizontal small patch of rough unshucked oyster shells clinging to an old, dark, wave-worn rock on the Korean shore at ebb tide. The oysters are closed so the camera sees only their drab brown and chalky grey outer upper shells. Look along the rock at an oblique angle: overlapping oyster backs, coarse plate-like ridges, chipped curled edge layers, each misshapen shell a different long tapering shape. Their weathered shells sit naturally fused with the rough boulder and are the same subdued grey-brown colour. Irregular spacing and sizes. Narrow pale bands along the raised calcite folds catch the dawn light, the dark wet stone of the shore shows between them. At the bottom right a shallow trickle of silvery sea water caught in a rough crack. A genuine-looking coastal wildlife scene, broad tactile close-up with shallow depth of field. Empty shoreline, no shucking, no oyster meat, no pearl, no hands or objects."
+      },
+      "workflowOverride": "Keep the local LTX template in image-to-video mode, node 398:363 false, and use the provided original as node 395's image. Keep both image-conditioning nodes with strengths 0.95 and 1.0 respectively. Leave the other generation settings as specified above, and omit the final audio output.",
+      "negativePromptSuffix": ", hand, tool, oyster flesh opening, melting, flickering, shells moving, morphing anatomy, large wave",
+      "prompt": "Use the provided image as the first frame and keep its composition and shell shapes. The foreground is a group of rough layered oyster shells firmly attached to the wet dark rock. They stay closed and completely still. Over four seconds a small silvery trickle of sea water drains very gently down through the right-hand margin and lower crevice. Subtle moving reflections in that rivulet are the primary movement. The camera and the afternoon light hold steady. Detailed, tactile fine growth ridges remain steady, with no shucking, hand, tool or human intervention. One serene, continuous coastal detail shot."
+    }
+  ]
+}

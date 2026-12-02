@@ -1,0 +1,1397 @@
+{
+  "title": "국화도 창작 촬영 기록 · 항적과 세 가지 해안 접사",
+  "date": "2026-12-03",
+  "timezone": "Asia/Seoul",
+  "production": "국화도 홈페이지를 위해 이 PC에서 물, 돌, 껍데기와 지층의 질감을 새로 만들었다. 이미지 생성과 이미지-비디오 추론은 로컬 GPU에서 실행했다.",
+  "interpretation": [
+    "남쪽은 간조 때 드러나는 도지섬 풀등의 돌과 조가비, 북쪽은 GH7 바닷길 곁 GH8의 껍질이 쌓인 해변이다. 색과 배치, 젖은 정도, 계절감은 연출로 정했다.",
+    "북쪽 껍데기의 모습을 특정 생물 종이나 퇴적 비율로 판정할 수 없다. 남쪽 둥근 돌의 암종도 정하지 않았다.",
+    "GH2의 촬영 이미지는 층이 옆으로 접혀 돌아오는 형태를 알아볼 수 있게 만든 상징 장면이다. 실제 노두의 독립된 층별 위치·두께나 절리의 모양은 이 영상으로 읽을 수 없다.",
+    "항적 숏의 선박, 물빛과 항로 방향은 연출로 정했다. 실제 배편과 항해 위치는 특정하지 않았다."
+  ],
+  "sourceTreatment": "공개 기관의 현장 사진과 타 지역의 독립적인 접사 사진은 사람의 시각 대조에만 썼다. 외부 영상·사진 및 PDF 속 이미지를 이 네 숏의 모델 입력, 픽셀 재사용, 배경으로 쓰지 않았다.",
+  "localEvidence": {
+    "projectPDF": "../웹사이트_제작_계획서_기본검토.pdf",
+    "pages": [
+      5,
+      10,
+      21,
+      23,
+      24,
+      25
+    ],
+    "research": "../기획/02_원문_조사기록.md",
+    "awardsStudy": "../기획/07_수상작_UIUX_비교.md",
+    "use": "10쪽의 세 해안선은 출처 지도에 사용했다. 21·23–25쪽에서 현장 대응 자료와 촬영 결손을 대조했다."
+  },
+  "evidence": [
+    {
+      "title": "화성시 시티투어 · 파도의 숨결",
+      "url": "https://tour.hscity.go.kr/citytour/course/course5.jsp",
+      "purpose": "남쪽 풀등의 조약돌과 조가비라는 문헌 근거."
+    },
+    {
+      "title": "화성국가지질공원 · 국화도 지오트레일",
+      "url": "https://tour.hscity.go.kr/geopark/tour/g8.jsp",
+      "purpose": "GH2 횡와습곡과 충상단층, GH3 도지섬 바닷길, GH7 매박섬 바닷길, GH8 매박섬 껍질 해빈의 구분."
+    },
+    {
+      "title": "화성국가지질공원 · GH8 공개 전경 사진",
+      "url": "https://tour.hscity.go.kr/geopark/common/images/contents/g8_9.png",
+      "visualReview": "원본 460×300을 직접 보았다. 양쪽 암벽 사이에 밝은 해빈이 있고, 가까운 전경과 밝은 퇴적면의 명암이 나뉜다. 사진 해상도로 개별 종을 판별할 수 없다."
+    },
+    {
+      "title": "화성국가지질공원 · GH2 공개 원도",
+      "url": "https://tour.hscity.go.kr/geopark/common/images/contents/g8_3.png",
+      "visualReview": "원본 460×300을 직접 보았다. 부서진 거친 덩어리와 음영, 불연속적인 균열이 함께 보인다. 영상에서는 층의 연속과 되돌아가는 방향을 설명하기 위해 형태를 단순화했다."
+    },
+    {
+      "title": "화성국가지질공원 · 국화도 지질명소",
+      "url": "https://tour.hscity.go.kr/geopark/geoInfo/j10.jsp",
+      "purpose": "밝고 어두운 암체의 반복과 습곡의 일반적인 현지 맥락."
+    },
+    {
+      "title": "하수진 외 · 화성시 국화도에 발달한 변형구조의 특성과 지질유산 (2025)",
+      "url": "https://db.koreascholar.com/Article/Detail/439914",
+      "purpose": "국화도 노두에서 보고한 횡와형을 포함한 다양한 습곡에 대한 연구. 논문의 GHI 지점 번호와 지질공원의 GH 지점 번호는 별개다."
+    },
+    {
+      "title": "화성문화원 향토 기록 · 국화도 해안 답사",
+      "url": "https://memory.library.kr/files/original/889d835843b1d70ac4f371304cd4aab9.pdf#page=29",
+      "purpose": "국화도 북쪽의 굴껍데기 퇴적에 관한 향토 기록."
+    },
+    {
+      "title": "Puget Sound National Estuary Program · Shellfish SIL Investment Announcement",
+      "url": "https://pugetsoundestuary.wa.gov/2023/09/13/shellfish-sil-investment-announcement/",
+      "image": "https://pugetsoundestuary.wa.gov/wp-content/uploads/2023/09/oysters-close-up_DOH-scaled.jpg",
+      "visualReview": "워싱턴주 어패류 기관의 다른 해안 사진 2560×1920을 열었다. 불규칙하게 포개진 회색 굴껍데기와 무광의 닳은 표면, 껍데기 사이에 끼어 있는 입자를 살폈다."
+    },
+    {
+      "title": "Devon Matthews · Smithsonian, Seashore macro photographs",
+      "url": "https://www.smithsonianmag.com/science-nature/enchanting-colorful-photos-seashells-mollusks-who-create-them-have-you-marveling-at-natural-world-180989291/",
+      "purpose": "해면에 가까운 낮은 시점과 자연광에서의 거리감을 비교한 독립적인 사진 작업."
+    },
+    {
+      "title": "Unseen Studio · Convex Seascape Survey",
+      "url": "https://convexseascapesurvey.com/",
+      "makingOf": "https://unread.unseen.co/insights-convex-seascape-survey-4b64f2cff88b",
+      "purpose": "운영 사이트와 제작사의 스토리보드·스크롤 속도 해설을 열었다. 한 장면에 읽을 물체와 움직임을 하나씩 정하는 편집 기준으로 삼았다."
+    }
+  ],
+  "hardware": "NVIDIA GeForce RTX 5060 Ti, 로컬 16GB, ComfyUI 오프라인 실행",
+  "remoteInference": false,
+  "baseModels": [
+    {
+      "model": "Z-Image-Turbo",
+      "weights": "z_image_turbo_bf16.safetensors",
+      "textEncoder": "qwen_3_4b.safetensors",
+      "vae": "ae.safetensors",
+      "modelCard": "https://huggingface.co/Tongyi-MAI/Z-Image-Turbo",
+      "upstreamModelLicense": "Apache-2.0"
+    },
+    {
+      "model": "LTX-2.5 22B Distilled",
+      "weights": "ltx-2.5-22b-distilled-transformer-comfy-int8-convrot.safetensors",
+      "textEncoder": "gemma4-12b-with-proj-ltx-2.5-comfy-int8-convrot.safetensors",
+      "videoVAE": "ltx-2.5-video-vae-bf16.safetensors",
+      "audioVAE": "ltx-2.5-audio-vae-bf16.safetensors",
+      "upscaler": "ltx-2.5-latent-spatial-upscaler-x2-bf16-1.0.safetensors",
+      "modelCard": "https://huggingface.co/Lightricks/LTX-2.5",
+      "upstreamModelLicense": "LTX-2.x Community License Agreement"
+    }
+  ],
+  "imageSettings": {
+    "width": 1440,
+    "height": 800,
+    "sampler": "res_multistep",
+    "scheduler": "simple",
+    "steps": 8,
+    "CFG": 1,
+    "AuraFlowShift": 3.0
+  },
+  "webEncoding": {
+    "video": "FFmpeg libx264, slow, CRF 20, yuv420p, closed 12-frame GOP, zero B-frames, no scene-cut keyframes, no audio, MP4 faststart. Store the artistic origin in the media comment.",
+    "poster": "The first decoded frame of the matching installed video, encoded with libwebp at quality 91 and compression level 6.",
+    "sources": "Public WebPs and videos are listed relative to the project root. Original generated inputs are in production/."
+  },
+  "edit": {
+    "source": "tools/edit_film.py",
+    "fullFilm": "public/media/film/gukhwado-88s.mp4",
+    "contactSheet": "../기획/04_본편_24장면_미리보기.jpg",
+    "music": "production/island-score.m4a",
+    "durationSeconds": 88,
+    "chapters": 8,
+    "narrativeBeats": 24,
+    "comparison": [
+      64,
+      68
+    ],
+    "map": "Use the original three credited coastline polygons above a moving crop of water from approach.mp4. The source perimeters remain fixed in map coordinates.",
+    "coda": "Keep approach.mp4, the original wide shot, at 85–88 seconds."
+  },
+  "workflowReproduction": {
+    "graphs": "Exact API graphs are included in graphTemplates. Start from the graph indicated per shot, then substitute positive prompt, seeds, optional guide, image input and output prefix as listed. The retained start PNG is ready to feed into the identical LTX graph.",
+    "zImageOverrides": {
+      "pos.inputs.text": "image.prompt",
+      "sampler.inputs.seed": "image.seed",
+      "sampler.inputs.denoise": "image.denoise",
+      "save.inputs.filename_prefix": "your local output name",
+      "guide.inputs.image": "guide filename in guided mode"
+    },
+    "ltxOverrides": {
+      "395.inputs.image": "local input PNG",
+      "398:376.inputs.value": "motion.prompt",
+      "398:373.inputs.text": "motion.negativePrompt",
+      "398:338.inputs.noise_seed": "motion.seed",
+      "398:339.inputs.noise_seed": "motion.seed",
+      "75.inputs.filename_prefix": "your local output name"
+    }
+  },
+  "shots": [
+    {
+      "id": "south-shore",
+      "title": "남쪽 도지섬 풀등의 둥근 자갈과 작은 조가비",
+      "filmTimeSeconds": [
+        39,
+        47
+      ],
+      "visualSelection": "네 원본 후보 중 골랐다. 다른 후보에는 유약처럼 보이는 흰 반점이나 보도블록과 닮은 직선 구멍이 있었다. 회색·적갈색 자갈 사이의 작은 껍질과 고인 물이 한 시선에 들어오는 프레임을 골랐다.",
+      "visibleMotion": "고정된 두 돌 주위로 얕은 물이 차오른다.",
+      "approvedStart": "production/south-shore-start.png",
+      "approvedStartSHA256": "27d4654d2de3adcc43fb4dde7dc07eb8264799fb275d6a3dafb1c1f5054207d8",
+      "image": {
+        "graphTemplate": "zImageText",
+        "chosenVariant": "south-d",
+        "seed": 784503,
+        "denoise": 1.0,
+        "prompt": "A piece of the shore in the tidal wash, photographed just inches from the ground. The view peers into the meeting of two naturally rounded hand-sized pebbles, one dark grey, one warm chestnut red, and an oblong cream fragment of shell stuck between them in the damp coarse sand. Silvery shallow water runs around the backs of the stones. Flat water-worn grey, smoky-green, brown and sand-coloured beach pebbles of many much smaller sizes continue into a softly blurred background. Capture the individually different organic contours, dark wet sides, velvety dry shoulders, a slender arc of pale reflected sky touching one smooth edge. Wide cinematic macro, restrained foggy coastal early morning, deeply tactile and quiet, like the viewer crouched on the shore. A moderately shallow focus plane holds water and the little wedged shell together. Soft natural color, sparse modest glints, mottled mineral faces in the grey stone. Textless 16:9 coastal nature film insert.",
+        "conditioningOrOrientation": "none",
+        "renderSeconds": 24.552
+      },
+      "motion": {
+        "seed": 843127,
+        "prompt": "A tactile coastal nature film. Preserve the provided macro composition: a smoke-grey rounded wet pebble and a rust-brown pebble stay settled in coarse sand with a tiny cream shell fragment between them. Only the shallow, clear water moves. A low smooth pulse of water travels gently through the narrow trough between the front row and the rear stones, with silvery points of reflected sky tracing their wet bases, then easing back a little. Natural refraction is visible in the little channels. Fixed pebbles, shell and sand grains keep their shapes. A steady crouched camera, intimate scale, no wave breaking; understated silver overcast daylight and quiet real-time movement for four seconds without a cut.",
+        "negativePrompt": "titles, text, names, signature, split screen, transition, cut, ocean horizon, camera rolling, handheld shake, timelapse, rapid movement, pulsating focus, artificial glitter, lens flare, plasticky reflective surfaces, rotating stones, tumbling shells, shell inflating, morphing anatomy, heavy surf, foam explosion, hands, people, CGI, oversaturation",
+        "renderSeconds": 95.878,
+        "comfyPromptID": "d52a2d04-1b79-447f-ac26-f77a188a820c"
+      },
+      "export": {
+        "video": "public/media/studies/south-shore.mp4",
+        "videoSHA256": "f00a41f539be217db3e260d3341b1211ebd4f285226be57541769ead4071e41e",
+        "poster": "public/media/studies/south-shore.webp",
+        "posterSHA256": "51f630906310e10e6f3e25b416a1a9f0c31dbbe8fe49aaf05e4f4646678c7485",
+        "bytes": 1489722,
+        "posterBytes": 89178,
+        "frames": 97,
+        "width": 1280,
+        "height": 704,
+        "fps": "24/1",
+        "durationSeconds": 4.041667,
+        "keyframesSeconds": [
+          0.0,
+          0.5,
+          1.0,
+          1.5,
+          2.0,
+          2.5,
+          3.0,
+          3.5,
+          4.0
+        ],
+        "topLevelAtoms": [
+          "ftyp",
+          "moov",
+          "free",
+          "mdat"
+        ],
+        "codec": "h264",
+        "chromaFormat": "yuv420p",
+        "bFrames": 0,
+        "avFullDecode": "passed",
+        "meanFrameChangeRGB8At384": 1.675,
+        "minFrameChangeRGB8At384": 0.195,
+        "maxFrameChangeRGB8At384": 2.873,
+        "firstLastMeanChangeRGB8At384": 25.714
+      }
+    },
+    {
+      "id": "north-shore",
+      "title": "북쪽 매박섬 GH8의 겹친 껍질",
+      "filmTimeSeconds": [
+        60,
+        64
+      ],
+      "visualSelection": "여섯 후보 중 단독 표본 한 개, 균질한 오목한 컵, 평행하게 늘어선 도기 같은 파편을 제외했다. 두 거친 굴곡과 주변의 부서진 입자가 함께 보이는 프레임을 골랐다.",
+      "visibleMotion": "움직이는 접사 시점이 겹친 층과 그 사이 음영을 보여준다.",
+      "approvedStart": "production/north-shore-start.png",
+      "approvedStartSHA256": "c965f08c498e7c6f5f95c08fcb95e55301b5c526dd4b1641259422a61e70cbd0",
+      "image": {
+        "graphTemplate": "zImageText",
+        "chosenVariant": "north-f",
+        "seed": 918347,
+        "denoise": 1.0,
+        "prompt": "A compelling photographic macro of a Korean foreshore covered in weathered oyster-shell fragments. Pair of rough grey, folded and deeply fluted oyster exteriors interlock in the middle of the shot; their edges turn upward like ragged bark. The focus crosses those two crumbling growth ridges horizontally. Tiny angular creamy flakes and sand are trapped between the many laminae and fall down into the dark crevices. A few thin pale concave fragments rest among a deep carpet of other broken chalk slivers. Natural irregularity, ancient off-white to silver grey, quietly desaturated close-up, soft raking daylight from one side, visible granular erosion in the chalk; strongly detailed in-focus band with both the near-left corner and the back of the ridge soft. Intimate still from a natural-history film. Cropped tightly into the rough dry material, a continuous deposited texture rather than an array of recognizable specimens. No horizon or humans, uncaptioned.",
+        "conditioningOrOrientation": "none",
+        "renderSeconds": 16.37
+      },
+      "motion": {
+        "seed": 648207,
+        "prompt": "Preserve the starting frame's two irregular tilted fragments of folded grey oyster shells and the broken chalky grit settled around them. A very slow, even close-focus slider movement to camera right, only a few centimeters over four seconds, makes the thin edges of different shell layers pass across each other gently. Delicate parallax is the only movement. Dry off-white edges catch constant soft morning side-light, with a few sand grains caught between the rough layers. The shells, sand, individual grains and overlapping edges stay entirely solid and fixed in place. Tactile natural-history cinema. Gently reveal the next slightly frayed edge without a cut or a focus hunt. No animal, tide or wash crosses the dry shells.",
+        "negativePrompt": "titles, text, names, signature, split screen, transition, cut, ocean horizon, camera rolling, handheld shake, timelapse, rapid movement, pulsating focus, artificial glitter, lens flare, plasticky reflective surfaces, rotating stones, tumbling shells, shell inflating, morphing anatomy, heavy surf, foam explosion, hands, people, CGI, oversaturation",
+        "renderSeconds": 67.232,
+        "comfyPromptID": "78ad0a88-6729-401d-a538-902d5f2cbf44"
+      },
+      "export": {
+        "video": "public/media/studies/north-shore.mp4",
+        "videoSHA256": "ef2a58a4da176c5b7c3249b67c5f81e5ce4eeb5a95a35b2a1b6d1556da7e1a5f",
+        "poster": "public/media/studies/north-shore.webp",
+        "posterSHA256": "51075f70fdf1fbebe4b0f6375cf92ae2583b790df4a46cf1188e001198720529",
+        "bytes": 2076858,
+        "posterBytes": 142186,
+        "frames": 97,
+        "width": 1280,
+        "height": 704,
+        "fps": "24/1",
+        "durationSeconds": 4.041667,
+        "keyframesSeconds": [
+          0.0,
+          0.5,
+          1.0,
+          1.5,
+          2.0,
+          2.5,
+          3.0,
+          3.5,
+          4.0
+        ],
+        "topLevelAtoms": [
+          "ftyp",
+          "moov",
+          "free",
+          "mdat"
+        ],
+        "codec": "h264",
+        "chromaFormat": "yuv420p",
+        "bFrames": 0,
+        "avFullDecode": "passed",
+        "meanFrameChangeRGB8At384": 8.094,
+        "minFrameChangeRGB8At384": 3.744,
+        "maxFrameChangeRGB8At384": 9.941,
+        "firstLastMeanChangeRGB8At384": 64.757
+      }
+    },
+    {
+      "id": "wake",
+      "title": "어두운 바다를 지나는 배와 흰 항적",
+      "filmTimeSeconds": [
+        0,
+        4
+      ],
+      "visualSelection": "여섯 후보에서 수평선 또는 선미 정면이 강한 장면, 물길이 두 갈래에 따로 생긴 장면을 제외했다. 높은 시점에서 배와 흰 물살이 하나의 대각선으로 읽히는 장면을 골랐다.",
+      "visibleMotion": "선박을 따라가는 카메라 아래, 새 흰 거품이 선미에서 태어나 뒤로 흐른다.",
+      "approvedStart": "production/wake-start.png",
+      "approvedStartSHA256": "899a95a0c4c1c299957bacfdf0f8638e64187b27d7fcba7302f798ababbfdc2f",
+      "image": {
+        "graphTemplate": "zImageText",
+        "chosenVariant": "wake-f",
+        "seed": 306229,
+        "denoise": 1.0,
+        "prompt": "An aerial nadir photograph of an abstract long white S-curve of foaming wake cutting across deep charcoal seawater. A tiny small ferryboat with an ivory-and-blue roof traveling diagonally up-right is the punctuation at the end of the brilliant wake. Top half of left edge nearly black, a turn in the faint trailing waves. Birds-eye cartographic perspective from two hundred meters above the center of the boat, roof and bow are visible, high-altitude aerial with no perspective vanishing point. Study in scale: tiny boat and large wake, deep graphite sea of the Yellow Sea in winter and a thousand filaments of glinting foam. Exquisitely restrained cinematography. A hand-built modest Korean coastal ferry, no words or faces. Dark grey-green open water throughout, silvery foam and inky marine light. Rectangular widescreen frame, extremely detailed real-world optical texture, no sky or land, no horizon and no typography.",
+        "conditioningOrOrientation": "Horizontally reflect the generated original before I2V to put the boat in the upper right and its wake in the lower left.",
+        "renderSeconds": 19.046
+      },
+      "motion": {
+        "seed": 351822,
+        "prompt": "One continuous overhead travelling camera, directly above a modest blue-white passenger ferry crossing dark green-grey open sea diagonally toward the upper right. Keep the ship, its heading and the proportions of the supplied image consistent. The stabilized camera flies with the vessel so it stays well within the frame, just right of center, while dark water glides below. White water at the stern is constantly born and streams toward the lower left; small branching bubble swirls expand and dissolve in the V-shaped trail, dark textured ripples slide outward. The bow runs into smooth water at a steady working speed. Emphasize genuine, highly detailed moving foam beginning in the first instant, cool silvery maritime daylight, subtle ripples with no smoke. No zoom or new vessel, uninterrupted, quiet, firm directional movement.",
+        "negativePrompt": "text, logo, numerals, letters, watermarks, second vessel, towboat, fisheye, second wake, wake running in front of the vessel, backward ferry, bending boat, melting wheelhouse, roll, sudden turn, spin, flying camera reveal sky, timelapse, jump cut, tornado, smoke, turquoise tropical ocean, halo, massive breaking wave",
+        "renderSeconds": 181.702,
+        "comfyPromptID": "df803df2-a6f8-4860-a6fb-3d17b0e61df6"
+      },
+      "export": {
+        "video": "public/media/film/wake.mp4",
+        "videoSHA256": "6fd622514a159dcc081c640acd45012913cacf66bdb7b0e4e4322095510ff34a",
+        "poster": "public/media/film/wake.webp",
+        "posterSHA256": "7291f0b8814601614e8c195ccdce5db1e01026aae1da27ede55a18337b285705",
+        "bytes": 4435398,
+        "posterBytes": 135878,
+        "frames": 97,
+        "width": 1280,
+        "height": 704,
+        "fps": "24/1",
+        "durationSeconds": 4.041667,
+        "keyframesSeconds": [
+          0.0,
+          0.5,
+          1.0,
+          1.5,
+          2.0,
+          2.5,
+          3.0,
+          3.5,
+          4.0
+        ],
+        "topLevelAtoms": [
+          "ftyp",
+          "moov",
+          "free",
+          "mdat"
+        ],
+        "codec": "h264",
+        "chromaFormat": "yuv420p",
+        "bFrames": 0,
+        "avFullDecode": "passed",
+        "meanFrameChangeRGB8At384": 6.464,
+        "minFrameChangeRGB8At384": 5.219,
+        "maxFrameChangeRGB8At384": 10.171,
+        "firstLastMeanChangeRGB8At384": 28.299
+      },
+      "loop": {
+        "file": "public/media/film/wake-loop.mp4",
+        "bytes": 2825570,
+        "width": 1280,
+        "height": 704,
+        "frames": 79,
+        "fps": "24/1",
+        "seconds": 3.291667,
+        "firstSourceFrame": 18,
+        "overlapFrames": 18,
+        "direction": "forward",
+        "seamMeanAbsoluteRGB8At384": 6.178,
+        "ordinaryMaxMeanAbsoluteRGB8At384": 9.505,
+        "ordinaryMeanAbsoluteRGB8At384": 5.949,
+        "fps24FrameMap": "Loop frames 0–60 source 18–78. Frames 61–78 blend source 79–96 with 0–17, head weight (frame-61)/17. At wrap the next original exposure is 18."
+      }
+    },
+    {
+      "id": "fold-shore",
+      "title": "GH2 횡와습곡의 상징 재구성",
+      "filmTimeSeconds": [
+        47,
+        53
+      ],
+      "visualSelection": "처음 세 텍스트 후보는 얕게 출렁이거나 직선으로 끝났다. 수학적 가이드로 만든 여섯 후보에는 층 선이 돌 표면 위에 겹친 흔적이 남았다. 직접 생성한 돌 질감의 층 전체를 옆으로 휘어 만든 원본 가이드에서 세 장을 다시 생성했다. 같은 층이 휘어 돌아오는 j를 골랐다.",
+      "visibleMotion": "한 층이 돌아 나오는 굽이를 향해 서서히 당긴다. 공식 지점 사진보다 층의 명암과 형태를 선명하게 연출했다.",
+      "approvedStart": "production/fold-shore-start.png",
+      "approvedStartSHA256": "4fafb3b3cd515fe081fad026406aa329c70bfbde5b67e515a43be06f3af63ca6",
+      "image": {
+        "graphTemplate": "zImageGuided",
+        "chosenVariant": "fold-j",
+        "seed": 429355,
+        "denoise": 0.26,
+        "prompt": "Keep the original visibly backfolding hairpin interfaces of this grey weathered metamorphic coastal stone exactly as they are. Natural broken and weathered rock texture only, finely gritty mineral grains, subtle warm-grey light from the upper right. The two recumbent limbs of the quartzitic layers are continuous around the folded hinge in the middle right. Bright thin crystalline striae and darker flaking slaty rock follow every one of the provided folded U-shaped bands. An intimate, entirely static geological field photograph with irregular thickness, small fissures and natural marine wear. No changing the directions of the etched layers. Stone fills all the frame.",
+        "conditioningOrOrientation": "The guide derives from this project's own text-rendered fold-c, seed 680913. Sample its layered texture along the two limbs and round hinge, then condition Z-Image on this original guide. Only the local guide is retained; it can be supplied directly.",
+        "renderSeconds": 14.582,
+        "guide": "production/fold-layer-guide.png",
+        "guideSHA256": "5b97dab0e1e2667fa7e45809ec1a572c412a63614d8e0bca2d8046d7fe2dbb3e",
+        "startingTexturePrompt": "Fine alternating pale ash and dark grey metamorphosed sedimentary strata in the cut face of a Korean coastal outcrop, a horizontal U-shaped fold very clearly visible. A distinctive nested stack of flat ribbons at left runs toward the middle-right where they round an eroded smooth hinge and curl back into a separate lower limb. The strata lie horizontally, folded in half like a loose hairpin on its side and pressed naturally together. Wind-etched gritty slate and weathered pale layers, rain-dark fissures and sand trapped in open seams. Tight broadside view filled edge to edge with the same rocky face, restrained overcast silver light and fine natural texture. The curved nose just right of center is the hero of the image; the entire hinge is visible in the wide cinematic frame. Serious clear geological field observation, no aesthetic swirling marble, no text or objects."
+      },
+      "motion": {
+        "seed": 953072,
+        "prompt": "The provided frame is a stable close-up of an exposed ROCK face. A genuine recumbent geological fold is the only subject. The bright and dark beds enter from the left, turn around their connected hinge to the right and run back to the left. The rigid mineral bands and weathered fissures NEVER MOVE OR CHANGE SHAPE. For four seconds a controlled almost imperceptible 3 percent dolly-in moves the viewer nearer to the tip of the hinge, revealing gritty rock grains in the fixed pale band. Side-light remains constant. Preserve every stone layer and mineral boundary in space; the only effect is a slight macro camera push on a real stationary rock. Keep the whole bent profile in the shot from first to last, modest natural colour and no dramatic focus shift. One continuous, wordless geological study.",
+        "negativePrompt": "fluid rock, molten rock, animated geological deformation, bands curling, melting strata, pulsing colors, lacquer, CGI, oversaturation, zoom tunnel, camera shake, sky, ocean waves, arrows, graphic lines, handwriting, letters, scale bars, tools, people, flicker, falling rocks, opening fissures, water flow, transition",
+        "renderSeconds": 114.709,
+        "comfyPromptID": "fcbb32f8-2458-4fb1-822c-cf9c85220c2e",
+        "editorialRange": "Keep raw LTX frames 0–54 inclusive. Stretch their endpoint separation to 96 frame intervals using adjacent-frame linear blend and deliver 97 frames. This keeps the full hinge legible through the final shot."
+      },
+      "export": {
+        "video": "public/media/studies/fold-shore.mp4",
+        "videoSHA256": "a7fb3bd35bb43f8b0b1c5cc21eea175dedbd84d1503515233e7bf013ef230647",
+        "poster": "public/media/studies/fold-shore.webp",
+        "posterSHA256": "a223863010bba8b75937907ec736214dcacad9a8dd7ee4017adc4a98be1cd389",
+        "bytes": 2413106,
+        "posterBytes": 134300,
+        "frames": 97,
+        "width": 1280,
+        "height": 704,
+        "fps": "24/1",
+        "durationSeconds": 4.041667,
+        "keyframesSeconds": [
+          0.0,
+          0.5,
+          1.0,
+          1.5,
+          2.0,
+          2.5,
+          3.0,
+          3.5,
+          4.0
+        ],
+        "topLevelAtoms": [
+          "ftyp",
+          "moov",
+          "free",
+          "mdat"
+        ],
+        "codec": "h264",
+        "chromaFormat": "yuv420p",
+        "bFrames": 0,
+        "avFullDecode": "passed",
+        "meanFrameChangeRGB8At384": 9.394,
+        "minFrameChangeRGB8At384": 1.499,
+        "maxFrameChangeRGB8At384": 14.497,
+        "firstLastMeanChangeRGB8At384": 63.578
+      }
+    }
+  ],
+  "graphTemplates": {
+    "zImageText": {
+      "unet": {
+        "class_type": "UNETLoader",
+        "inputs": {
+          "unet_name": "z_image_turbo_bf16.safetensors",
+          "weight_dtype": "default"
+        }
+      },
+      "clip": {
+        "class_type": "CLIPLoader",
+        "inputs": {
+          "clip_name": "qwen_3_4b.safetensors",
+          "type": "lumina2",
+          "device": "default"
+        }
+      },
+      "vae": {
+        "class_type": "VAELoader",
+        "inputs": {
+          "vae_name": "ae.safetensors"
+        }
+      },
+      "pos": {
+        "class_type": "CLIPTextEncode",
+        "inputs": {
+          "text": "A piece of the shore in the tidal wash, photographed just inches from the ground. The view peers into the meeting of two naturally rounded hand-sized pebbles, one dark grey, one warm chestnut red, and an oblong cream fragment of shell stuck between them in the damp coarse sand. Silvery shallow water runs around the backs of the stones. Flat water-worn grey, smoky-green, brown and sand-coloured beach pebbles of many much smaller sizes continue into a softly blurred background. Capture the individually different organic contours, dark wet sides, velvety dry shoulders, a slender arc of pale reflected sky touching one smooth edge. Wide cinematic macro, restrained foggy coastal early morning, deeply tactile and quiet, like the viewer crouched on the shore. A moderately shallow focus plane holds water and the little wedged shell together. Soft natural color, sparse modest glints, mottled mineral faces in the grey stone. Textless 16:9 coastal nature film insert.",
+          "clip": [
+            "clip",
+            0
+          ]
+        }
+      },
+      "latent": {
+        "class_type": "EmptySD3LatentImage",
+        "inputs": {
+          "width": 1440,
+          "height": 800,
+          "batch_size": 1
+        }
+      },
+      "shift": {
+        "class_type": "ModelSamplingAuraFlow",
+        "inputs": {
+          "model": [
+            "unet",
+            0
+          ],
+          "shift": 3.0
+        }
+      },
+      "neg": {
+        "class_type": "ConditioningZeroOut",
+        "inputs": {
+          "conditioning": [
+            "pos",
+            0
+          ]
+        }
+      },
+      "sampler": {
+        "class_type": "KSampler",
+        "inputs": {
+          "model": [
+            "shift",
+            0
+          ],
+          "positive": [
+            "pos",
+            0
+          ],
+          "negative": [
+            "neg",
+            0
+          ],
+          "latent_image": [
+            "latent",
+            0
+          ],
+          "seed": 784503,
+          "steps": 8,
+          "cfg": 1.0,
+          "sampler_name": "res_multistep",
+          "scheduler": "simple",
+          "denoise": 1.0
+        }
+      },
+      "decode": {
+        "class_type": "VAEDecode",
+        "inputs": {
+          "samples": [
+            "sampler",
+            0
+          ],
+          "vae": [
+            "vae",
+            0
+          ]
+        }
+      },
+      "save": {
+        "class_type": "SaveImage",
+        "inputs": {
+          "images": [
+            "decode",
+            0
+          ],
+          "filename_prefix": "south-d"
+        }
+      }
+    },
+    "zImageGuided": {
+      "unet": {
+        "class_type": "UNETLoader",
+        "inputs": {
+          "unet_name": "z_image_turbo_bf16.safetensors",
+          "weight_dtype": "default"
+        }
+      },
+      "clip": {
+        "class_type": "CLIPLoader",
+        "inputs": {
+          "clip_name": "qwen_3_4b.safetensors",
+          "type": "lumina2",
+          "device": "default"
+        }
+      },
+      "vae": {
+        "class_type": "VAELoader",
+        "inputs": {
+          "vae_name": "ae.safetensors"
+        }
+      },
+      "pos": {
+        "class_type": "CLIPTextEncode",
+        "inputs": {
+          "text": "Keep the original visibly backfolding hairpin interfaces of this grey weathered metamorphic coastal stone exactly as they are. Natural broken and weathered rock texture only, finely gritty mineral grains, subtle warm-grey light from the upper right. The two recumbent limbs of the quartzitic layers are continuous around the folded hinge in the middle right. Bright thin crystalline striae and darker flaking slaty rock follow every one of the provided folded U-shaped bands. An intimate, entirely static geological field photograph with irregular thickness, small fissures and natural marine wear. No changing the directions of the etched layers. Stone fills all the frame.",
+          "clip": [
+            "clip",
+            0
+          ]
+        }
+      },
+      "shift": {
+        "class_type": "ModelSamplingAuraFlow",
+        "inputs": {
+          "model": [
+            "unet",
+            0
+          ],
+          "shift": 3.0
+        }
+      },
+      "neg": {
+        "class_type": "ConditioningZeroOut",
+        "inputs": {
+          "conditioning": [
+            "pos",
+            0
+          ]
+        }
+      },
+      "sampler": {
+        "class_type": "KSampler",
+        "inputs": {
+          "model": [
+            "shift",
+            0
+          ],
+          "positive": [
+            "pos",
+            0
+          ],
+          "negative": [
+            "neg",
+            0
+          ],
+          "latent_image": [
+            "encode",
+            0
+          ],
+          "seed": 429355,
+          "steps": 8,
+          "cfg": 1.0,
+          "sampler_name": "res_multistep",
+          "scheduler": "simple",
+          "denoise": 0.26
+        }
+      },
+      "decode": {
+        "class_type": "VAEDecode",
+        "inputs": {
+          "samples": [
+            "sampler",
+            0
+          ],
+          "vae": [
+            "vae",
+            0
+          ]
+        }
+      },
+      "save": {
+        "class_type": "SaveImage",
+        "inputs": {
+          "images": [
+            "decode",
+            0
+          ],
+          "filename_prefix": "fold-j"
+        }
+      },
+      "guide": {
+        "class_type": "LoadImage",
+        "inputs": {
+          "image": "fold-bent-stone-guide.png"
+        }
+      },
+      "encode": {
+        "class_type": "VAEEncode",
+        "inputs": {
+          "pixels": [
+            "guide",
+            0
+          ],
+          "vae": [
+            "vae",
+            0
+          ]
+        }
+      }
+    },
+    "ltxImageToVideo": {
+      "75": {
+        "inputs": {
+          "filename_prefix": "shore/south-shore",
+          "format": "auto",
+          "format.codec": "auto",
+          "codec": "auto",
+          "video": [
+            "398:370",
+            0
+          ]
+        },
+        "class_type": "SaveVideo",
+        "_meta": {
+          "title": "비디오 저장",
+          "cnr_id": "comfy-core",
+          "ver": "0.5.1"
+        }
+      },
+      "395": {
+        "inputs": {
+          "image": "south-shore-start.png"
+        },
+        "class_type": "LoadImage",
+        "_meta": {
+          "title": "Load First Frame",
+          "cnr_id": "comfy-core",
+          "ver": "0.8.2"
+        }
+      },
+      "403": {
+        "inputs": {
+          "aspect_ratio": "16:9 (Widescreen)",
+          "megapixels": 0.9,
+          "multiple": 32
+        },
+        "class_type": "ResolutionSelector",
+        "_meta": {
+          "title": "해상도 선택기",
+          "cnr_id": "comfy-core",
+          "ver": "0.30.0"
+        }
+      },
+      "398:364": {
+        "inputs": {
+          "text": [
+            "398:376",
+            0
+          ],
+          "clip": [
+            "398:387",
+            0
+          ]
+        },
+        "class_type": "CLIPTextEncode",
+        "_meta": {
+          "title": "CLIP 텍스트 인코딩 (프롬프트)",
+          "cnr_id": "comfy-core",
+          "ver": "0.3.56"
+        }
+      },
+      "398:376": {
+        "inputs": {
+          "value": "A tactile coastal nature film. Preserve the provided macro composition: a smoke-grey rounded wet pebble and a rust-brown pebble stay settled in coarse sand with a tiny cream shell fragment between them. Only the shallow, clear water moves. A low smooth pulse of water travels gently through the narrow trough between the front row and the rear stones, with silvery points of reflected sky tracing their wet bases, then easing back a little. Natural refraction is visible in the little channels. Fixed pebbles, shell and sand grains keep their shapes. A steady crouched camera, intimate scale, no wave breaking; understated silver overcast daylight and quiet real-time movement for four seconds without a cut."
+        },
+        "class_type": "PrimitiveStringMultiline",
+        "_meta": {
+          "title": "Prompt",
+          "cnr_id": "comfy-core",
+          "ver": "0.16.3"
+        }
+      },
+      "398:384": {
+        "inputs": {
+          "unet_name": "ltx-2.5-22b-distilled-transformer-comfy-int8-convrot.safetensors",
+          "weight_dtype": "default"
+        },
+        "class_type": "UNETLoader",
+        "_meta": {
+          "title": "확산 모델 로드",
+          "cnr_id": "comfy-core",
+          "ver": "0.29.0"
+        }
+      },
+      "398:362": {
+        "inputs": {
+          "value": 4
+        },
+        "class_type": "PrimitiveInt",
+        "_meta": {
+          "title": "Duration",
+          "cnr_id": "comfy-core",
+          "ver": "0.7.0"
+        }
+      },
+      "398:363": {
+        "inputs": {
+          "value": false
+        },
+        "class_type": "PrimitiveBoolean",
+        "_meta": {
+          "title": "Switch to Text to Video?",
+          "cnr_id": "comfy-core",
+          "ver": "0.16.0"
+        }
+      },
+      "398:365": {
+        "inputs": {
+          "frame_rate": [
+            "398:359",
+            0
+          ],
+          "positive": [
+            "398:364",
+            0
+          ],
+          "negative": [
+            "398:373",
+            0
+          ]
+        },
+        "class_type": "LTXVConditioning",
+        "_meta": {
+          "title": "LTXV 조건 설정",
+          "cnr_id": "comfy-core",
+          "ver": "0.3.56"
+        }
+      },
+      "398:385": {
+        "inputs": {
+          "vae_name": "ltx-2.5-video-vae-bf16.safetensors"
+        },
+        "class_type": "VAELoader",
+        "_meta": {
+          "title": "VAE 로드",
+          "cnr_id": "comfy-core",
+          "ver": "0.29.0"
+        }
+      },
+      "398:386": {
+        "inputs": {
+          "vae_name": "ltx-2.5-audio-vae-bf16.safetensors"
+        },
+        "class_type": "VAELoader",
+        "_meta": {
+          "title": "VAE 로드",
+          "cnr_id": "comfy-core",
+          "ver": "0.29.0"
+        }
+      },
+      "398:372": {
+        "inputs": {
+          "value": [
+            "403",
+            0
+          ]
+        },
+        "class_type": "PrimitiveInt",
+        "_meta": {
+          "title": "Width",
+          "cnr_id": "comfy-core",
+          "ver": "0.16.3"
+        }
+      },
+      "398:373": {
+        "inputs": {
+          "text": "titles, text, names, signature, split screen, transition, cut, ocean horizon, camera rolling, handheld shake, timelapse, rapid movement, pulsating focus, artificial glitter, lens flare, plasticky reflective surfaces, rotating stones, tumbling shells, shell inflating, morphing anatomy, heavy surf, foam explosion, hands, people, CGI, oversaturation",
+          "clip": [
+            "398:387",
+            0
+          ]
+        },
+        "class_type": "CLIPTextEncode",
+        "_meta": {
+          "title": "CLIP 텍스트 인코딩 (프롬프트)",
+          "cnr_id": "comfy-core",
+          "ver": "0.3.56"
+        }
+      },
+      "398:387": {
+        "inputs": {
+          "clip_name": "gemma4-12b-with-proj-ltx-2.5-comfy-int8-convrot.safetensors",
+          "type": "ltxv",
+          "device": "default"
+        },
+        "class_type": "CLIPLoader",
+        "_meta": {
+          "title": "CLIP 로드",
+          "cnr_id": "comfy-core",
+          "ver": "0.29.0"
+        }
+      },
+      "398:360": {
+        "inputs": {
+          "value": [
+            "403",
+            1
+          ]
+        },
+        "class_type": "PrimitiveInt",
+        "_meta": {
+          "title": "Height",
+          "cnr_id": "comfy-core",
+          "ver": "0.16.3"
+        }
+      },
+      "398:352": {
+        "inputs": {
+          "sampler_name": "euler_ancestral"
+        },
+        "class_type": "KSamplerSelect",
+        "_meta": {
+          "title": "KSampler (선택)",
+          "cnr_id": "comfy-core",
+          "ver": "0.3.56"
+        }
+      },
+      "398:339": {
+        "inputs": {
+          "noise_seed": 843127
+        },
+        "class_type": "RandomNoise",
+        "_meta": {
+          "title": "무작위 노이즈",
+          "cnr_id": "comfy-core",
+          "ver": "0.3.56"
+        }
+      },
+      "398:397": {
+        "inputs": {
+          "sigmas": "1.0, 0.99375, 0.9875, 0.98125, 0.975, 0.909375, 0.725, 0.421875, 0.0"
+        },
+        "class_type": "ManualSigmas",
+        "_meta": {
+          "title": "ManualSigmas",
+          "cnr_id": "comfy-core",
+          "ver": "0.14.1"
+        }
+      },
+      "398:361": {
+        "inputs": {
+          "value": 24
+        },
+        "class_type": "PrimitiveInt",
+        "_meta": {
+          "title": "Frame Rate",
+          "cnr_id": "comfy-core",
+          "ver": "0.16.3"
+        }
+      },
+      "398:371": {
+        "inputs": {
+          "model_name": "ltx-2.5-latent-spatial-upscaler-x2-bf16-1.0.safetensors"
+        },
+        "class_type": "LatentUpscaleModelLoader",
+        "_meta": {
+          "title": "Latent 업스케일 모델 불러오기",
+          "cnr_id": "comfy-core",
+          "ver": "0.7.0"
+        }
+      },
+      "398:388": {
+        "inputs": {
+          "video_cfg": 1,
+          "audio_cfg": 1,
+          "model": [
+            "398:384",
+            0
+          ],
+          "positive": [
+            "398:365",
+            0
+          ],
+          "negative": [
+            "398:365",
+            1
+          ]
+        },
+        "class_type": "LTXVDualCFGGuider",
+        "_meta": {
+          "title": "LTXV Dual CFG Guider",
+          "cnr_id": "comfy-core",
+          "ver": "0.28.0"
+        }
+      },
+      "398:344": {
+        "inputs": {
+          "noise": [
+            "398:339",
+            0
+          ],
+          "guider": [
+            "398:388",
+            0
+          ],
+          "sampler": [
+            "398:352",
+            0
+          ],
+          "sigmas": [
+            "398:397",
+            0
+          ],
+          "latent_image": [
+            "398:377",
+            0
+          ]
+        },
+        "class_type": "SamplerCustomAdvanced",
+        "_meta": {
+          "title": "고급 사용자 정의 샘플러",
+          "cnr_id": "comfy-core",
+          "ver": "0.3.60"
+        }
+      },
+      "398:357": {
+        "inputs": {
+          "strength": 0.95,
+          "bypass": [
+            "398:363",
+            0
+          ],
+          "vae": [
+            "398:385",
+            0
+          ],
+          "image": [
+            "398:350",
+            0
+          ],
+          "latent": [
+            "398:356",
+            0
+          ]
+        },
+        "class_type": "LTXVImgToVideoInplace",
+        "_meta": {
+          "title": "LTXVImgToVideoInplace",
+          "cnr_id": "comfy-core",
+          "ver": "0.7.0"
+        }
+      },
+      "398:366": {
+        "inputs": {
+          "frames_number": [
+            "398:378",
+            1
+          ],
+          "frame_rate": [
+            "398:359",
+            1
+          ],
+          "batch_size": 1,
+          "audio_vae": [
+            "398:386",
+            0
+          ]
+        },
+        "class_type": "LTXVEmptyLatentAudio",
+        "_meta": {
+          "title": "빈 LTXV 잠재 오디오",
+          "cnr_id": "comfy-core",
+          "ver": "0.3.68"
+        }
+      },
+      "398:367": {
+        "inputs": {
+          "av_latent": [
+            "398:344",
+            0
+          ]
+        },
+        "class_type": "LTXVSeparateAVLatent",
+        "_meta": {
+          "title": "AV Latent 분리",
+          "cnr_id": "comfy-core",
+          "ver": "0.5.1"
+        }
+      },
+      "398:377": {
+        "inputs": {
+          "video_latent": [
+            "398:357",
+            0
+          ],
+          "audio_latent": [
+            "398:366",
+            0
+          ]
+        },
+        "class_type": "LTXVConcatAVLatent",
+        "_meta": {
+          "title": "AV Latent 연결",
+          "cnr_id": "comfy-core",
+          "ver": "0.7.0"
+        }
+      },
+      "398:351": {
+        "inputs": {
+          "resize_type": "scale longer dimension",
+          "resize_type.longer_size": 1536,
+          "scale_method": "lanczos",
+          "input": [
+            "395",
+            0
+          ]
+        },
+        "class_type": "ResizeImageMaskNode",
+        "_meta": {
+          "title": "이미지/마스크 크기 조정",
+          "cnr_id": "comfy-core",
+          "ver": "0.7.0"
+        }
+      },
+      "398:353": {
+        "inputs": {
+          "expression": "a/2",
+          "values.a": [
+            "398:372",
+            0
+          ]
+        },
+        "class_type": "ComfyMathExpression",
+        "_meta": {
+          "title": "수학식",
+          "cnr_id": "comfy-core",
+          "ver": "0.16.3"
+        }
+      },
+      "398:355": {
+        "inputs": {
+          "expression": "a/2",
+          "values.a": [
+            "398:360",
+            0
+          ]
+        },
+        "class_type": "ComfyMathExpression",
+        "_meta": {
+          "title": "수학식",
+          "cnr_id": "comfy-core",
+          "ver": "0.16.3"
+        }
+      },
+      "398:350": {
+        "inputs": {
+          "img_compression": 18,
+          "image": [
+            "398:351",
+            0
+          ]
+        },
+        "class_type": "LTXVPreprocess",
+        "_meta": {
+          "title": "LTXV 전처리",
+          "cnr_id": "comfy-core",
+          "ver": "0.7.0"
+        }
+      },
+      "398:356": {
+        "inputs": {
+          "width": [
+            "398:353",
+            1
+          ],
+          "height": [
+            "398:355",
+            1
+          ],
+          "length": [
+            "398:378",
+            1
+          ],
+          "batch_size": 1
+        },
+        "class_type": "EmptyLTXVLatentVideo",
+        "_meta": {
+          "title": "빈 LTXV 잠재 비디오",
+          "cnr_id": "comfy-core",
+          "ver": "0.3.60"
+        }
+      },
+      "398:348": {
+        "inputs": {
+          "samples": [
+            "398:367",
+            0
+          ],
+          "upscale_model": [
+            "398:371",
+            0
+          ],
+          "vae": [
+            "398:385",
+            0
+          ]
+        },
+        "class_type": "LTXVLatentUpsampler",
+        "_meta": {
+          "title": "LTXVLatentUpsampler",
+          "cnr_id": "comfy-core",
+          "ver": "0.14.1"
+        }
+      },
+      "398:349": {
+        "inputs": {
+          "strength": 1.0,
+          "bypass": [
+            "398:363",
+            0
+          ],
+          "vae": [
+            "398:385",
+            0
+          ],
+          "image": [
+            "398:350",
+            0
+          ],
+          "latent": [
+            "398:348",
+            0
+          ]
+        },
+        "class_type": "LTXVImgToVideoInplace",
+        "_meta": {
+          "title": "LTXVImgToVideoInplace",
+          "cnr_id": "comfy-core",
+          "ver": "0.7.0"
+        }
+      },
+      "398:359": {
+        "inputs": {
+          "expression": "a",
+          "values.a": [
+            "398:361",
+            0
+          ]
+        },
+        "class_type": "ComfyMathExpression",
+        "_meta": {
+          "title": "Math Expression (fps)",
+          "cnr_id": "comfy-core",
+          "ver": "0.16.3"
+        }
+      },
+      "398:378": {
+        "inputs": {
+          "expression": "a * b + 1",
+          "values.a": [
+            "398:362",
+            0
+          ],
+          "values.b": [
+            "398:361",
+            0
+          ]
+        },
+        "class_type": "ComfyMathExpression",
+        "_meta": {
+          "title": "Math Expression (length)",
+          "cnr_id": "comfy-core",
+          "ver": "0.18.1"
+        }
+      },
+      "398:338": {
+        "inputs": {
+          "noise_seed": 843127
+        },
+        "class_type": "RandomNoise",
+        "_meta": {
+          "title": "무작위 노이즈",
+          "cnr_id": "comfy-core",
+          "ver": "0.3.75"
+        }
+      },
+      "398:340": {
+        "inputs": {
+          "video_latent": [
+            "398:349",
+            0
+          ],
+          "audio_latent": [
+            "398:367",
+            1
+          ]
+        },
+        "class_type": "LTXVConcatAVLatent",
+        "_meta": {
+          "title": "AV Latent 연결",
+          "cnr_id": "comfy-core",
+          "ver": "0.5.1"
+        }
+      },
+      "398:396": {
+        "inputs": {
+          "sigmas": "0.85, 0.7250, 0.4219, 0.0"
+        },
+        "class_type": "ManualSigmas",
+        "_meta": {
+          "title": "ManualSigmas",
+          "cnr_id": "comfy-core",
+          "ver": "0.5.1"
+        }
+      },
+      "398:391": {
+        "inputs": {
+          "video_cfg": 1,
+          "audio_cfg": 1,
+          "model": [
+            "398:384",
+            0
+          ],
+          "positive": [
+            "398:365",
+            0
+          ],
+          "negative": [
+            "398:365",
+            1
+          ]
+        },
+        "class_type": "LTXVDualCFGGuider",
+        "_meta": {
+          "title": "LTXV Dual CFG Guider",
+          "cnr_id": "comfy-core",
+          "ver": "0.28.0"
+        }
+      },
+      "398:341": {
+        "inputs": {
+          "sampler_name": "euler_ancestral"
+        },
+        "class_type": "KSamplerSelect",
+        "_meta": {
+          "title": "KSampler (선택)",
+          "cnr_id": "comfy-core",
+          "ver": "0.3.75"
+        }
+      },
+      "398:368": {
+        "inputs": {
+          "noise": [
+            "398:338",
+            0
+          ],
+          "guider": [
+            "398:391",
+            0
+          ],
+          "sampler": [
+            "398:341",
+            0
+          ],
+          "sigmas": [
+            "398:396",
+            0
+          ],
+          "latent_image": [
+            "398:340",
+            0
+          ]
+        },
+        "class_type": "SamplerCustomAdvanced",
+        "_meta": {
+          "title": "고급 사용자 정의 샘플러",
+          "cnr_id": "comfy-core",
+          "ver": "0.3.75"
+        }
+      },
+      "398:369": {
+        "inputs": {
+          "av_latent": [
+            "398:368",
+            0
+          ]
+        },
+        "class_type": "LTXVSeparateAVLatent",
+        "_meta": {
+          "title": "AV Latent 분리",
+          "cnr_id": "comfy-core",
+          "ver": "0.5.1"
+        }
+      },
+      "398:374": {
+        "inputs": {
+          "tile_size": 512,
+          "overlap": 64,
+          "temporal_size": 64,
+          "temporal_overlap": 16,
+          "samples": [
+            "398:369",
+            0
+          ],
+          "vae": [
+            "398:385",
+            0
+          ]
+        },
+        "class_type": "VAEDecodeTiled",
+        "_meta": {
+          "title": "VAE 디코드 (타일)",
+          "cnr_id": "comfy-core",
+          "ver": "0.14.1"
+        }
+      },
+      "398:370": {
+        "inputs": {
+          "fps": [
+            "398:359",
+            0
+          ],
+          "bit_depth": 8,
+          "color_space": "sRGB",
+          "codec": "none",
+          "images": [
+            "398:374",
+            0
+          ]
+        },
+        "class_type": "CreateVideo",
+        "_meta": {
+          "title": "비디오 생성",
+          "cnr_id": "comfy-core",
+          "ver": "0.5.1"
+        }
+      }
+    }
+  }
+}
